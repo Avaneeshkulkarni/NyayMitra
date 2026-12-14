@@ -11,7 +11,12 @@ from html import escape
 from typing import Any
 
 from config.settings import get_settings
-from rag.analysis.clauses import analyze_contract_text, classify_clause, score_clause_risk, split_clauses
+from rag.analysis.clauses import (
+    analyze_contract_text,
+    classify_clause,
+    score_clause_risk,
+    split_clauses,
+)
 from rag.analysis.comparator import detect_document_contradictions
 from rag.analysis.ner import extract_legal_entities
 from rag.llm.providers import get_llm_client
@@ -628,7 +633,7 @@ def export_highlighted_docx(
     # Color legend
     legend_p = doc.add_paragraph()
     legend_p.add_run("Highlight Legend: ").bold = True
-    for color_key, info in HIGHLIGHT_LEGEND.items():
+    for _color_key, info in HIGHLIGHT_LEGEND.items():
         r = legend_p.add_run(f" {info['label']} ")
         shd = OxmlElement("w:shd")
         shd.set(qn("w:val"), "clear")
