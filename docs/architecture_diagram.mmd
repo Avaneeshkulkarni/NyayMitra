@@ -1,0 +1,41 @@
+flowchart TD
+    User["Citizen / Junior Lawyer / AI Agent"] --> UI["Next.js Chat & Document UI (:3000)"]
+    User --> MCPClient["MCP Clients (stdio / streamable-http :8001)"]
+
+    UI --> API["FastAPI Backend (:8000)"]
+    API --> SafetyMW["PII-Safe Logging + Rate Limiter"]
+    MCPClient --> MCPSec["API-Key Auth + Rate Limiter"]
+    MCPSec --> MCP["MCPServer (22 Tools, 2 Resources, 3 Prompts)"]
+
+    SafetyMW --> Pipeline["NyayaMitra RAG & Semantic Layer"]
+    MCP --> Pipeline
+
+    subgraph QueryProcessing ["Query Processing"]
+        LangDetect["Language Detect (EN / HI / MR)"]
+        Rewriter["Multilingual & IPC->BNS Rewriter"]
+        Router["Intent Router (Statute / Case Law / Scheme / Doc)"]
+        LangDetect --> Rewriter --> Router
+    end
+
+    Pipeline --> QueryProcessing
+
+    subgraph HybridRetrieval ["Hybrid Retrieval & Rerank"]
+        Dense["pgvector Cosine HNSW (BGE-M3)"]
+        Lexical["PostgreSQL tsvector / BM25"]
+        RRF["Reciprocal Rank Fusion (RRF)"]
+        Rerank["Cross-Encoder Reranker (bge-reranker-v2-m3)"]
+        Dense --> RRF
+        Lexical --> RRF
+        RRF --> Rerank
+    end
+
+    Router --> HybridRetrieval
+    Rerank --> Gate{"Confidence >= Threshold?"}
+    Gate -- "No" --> Refuse["Refuse: Insufficient Information + Disclaimer"]
+    Gate -- "Yes" --> PromptGuard["Delimiter-Isolated Prompt + LLM (Gemini/Claude/OpenAI/Ollama)"]
+    PromptGuard --> Verifier["Post-Gen Citation & Quote Verifier"]
+    Verifier --> Output["Grounded Answer + Citations + Source/Date + Non-Advice Disclaimer"]
+
+    PG[("PostgreSQL 16 + pgvector\n(sources, documents, chunks, schemes, case_citations)")]
+    HybridRetrieval --> PG
+    Verifier --> PG

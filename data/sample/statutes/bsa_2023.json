@@ -1,0 +1,25 @@
+{
+  "external_id": "bsa-2023-sample",
+  "act": "Bharatiya Sakshya Adhiniyam, 2023",
+  "act_short": "BSA 2023",
+  "year": 2023,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/20064",
+  "sections": [
+    {
+      "section": "61",
+      "chapter": "Chapter V: Of Documentary Evidence",
+      "title": "Electronic or digital record",
+      "old_law_equivalent": "IEA Section 65A (expanded)",
+      "text": "Nothing in this Adhiniyam shall apply to deny the admissibility of an electronic or digital record in the evidence on the ground that it is an electronic or digital record and such record shall, subject to section 63, have the same legal effect, validity and enforceability as other document."
+    },
+    {
+      "section": "63",
+      "chapter": "Chapter V: Of Documentary Evidence",
+      "title": "Admissibility of electronic records",
+      "old_law_equivalent": "IEA Section 65B",
+      "text": "(1) Notwithstanding anything contained in this Adhiniyam, any information contained in an electronic record which is printed on paper, stored, recorded or copied in optical or magnetic media or semiconductor memory produced by a computer or communication device shall be deemed to be also a document, if conditions in sub-section (2) are satisfied. (4) A certificate signed by a person in charge of the computer or communication device and an expert shall be submitted along with the electronic record."
+    }
+  ]
+}

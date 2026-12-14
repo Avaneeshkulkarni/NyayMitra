@@ -1,0 +1,35 @@
+{
+  "external_id": "it-act-2000-sample",
+  "act": "Information Technology Act, 2000",
+  "act_short": "IT Act 2000",
+  "year": 2000,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/1999",
+  "sections": [
+    {
+      "section": "43",
+      "chapter": "Chapter IX: Penalties, Compensation and Adjudication",
+      "title": "Penalty and compensation for damage to computer, computer system, etc.",
+      "text": "If any person without permission of the owner or any other person who is in charge of a computer, computer system or computer network accesses or secures access to such computer, downloads or copies data, introduces any computer contaminant or virus, or damages any computer system, he shall be liable to pay damages by way of compensation to the person so affected."
+    },
+    {
+      "section": "66C",
+      "chapter": "Chapter XI: Offences",
+      "title": "Punishment for identity theft",
+      "text": "Whoever, fraudulently or dishonestly make use of the electronic signature, password or any other unique identification feature of any other person, shall be punished with imprisonment of either description for a term which may extend to three years and shall also be liable to fine which may extend to rupees one lakh."
+    },
+    {
+      "section": "66D",
+      "chapter": "Chapter XI: Offences",
+      "title": "Punishment for cheating by personation by using computer resource",
+      "text": "Whoever, by means of any communication device or computer resource cheats by personation, shall be punished with imprisonment of either description for a term which may extend to three years and shall also be liable to fine which may extend to one lakh rupees."
+    },
+    {
+      "section": "79",
+      "chapter": "Chapter XII: Intermediaries Not to Be Liable in Certain Cases",
+      "title": "Exemption from liability of intermediary in certain cases",
+      "text": "(1) Notwithstanding anything contained in any law for the time being in force but subject to the provisions of sub-sections (2) and (3), an intermediary shall not be liable for any third party information, data, or communication link made available or hosted by him if the intermediary observes due diligence while discharging duties and does not initiate transmission, select receiver, or modify information."
+    }
+  ]
+}

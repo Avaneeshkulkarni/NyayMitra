@@ -1,0 +1,174 @@
+{
+  "mappings": [
+    {
+      "old_act": "IPC",
+      "old_section": "124A",
+      "old_title": "Sedition",
+      "new_act": "BNS 2023",
+      "new_section": "152",
+      "new_title": "Act endangering sovereignty, unity and integrity of India",
+      "change_type": "replaced_and_reframed",
+      "summary": "Term 'sedition' removed; Section 152 BNS penalises acts exciting secession, armed rebellion, subversive activities, or endangering sovereignty/unity/integrity of India, including via electronic communication."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "300",
+      "old_title": "Murder",
+      "new_act": "BNS 2023",
+      "new_section": "101",
+      "new_title": "Murder",
+      "change_type": "renumbered",
+      "summary": "Substantive definition of murder and its five exceptions carried over from IPC 300 to BNS 101."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "302",
+      "old_title": "Punishment for murder",
+      "new_act": "BNS 2023",
+      "new_section": "103",
+      "new_title": "Punishment for murder",
+      "change_type": "modified",
+      "summary": "BNS 103(1) retains death or life imprisonment + fine; BNS 103(2) introduces a specific sub-section for mob lynching (group of 5+ acting in concert on ground of race, caste, community, sex, language, etc.)."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "304A",
+      "old_title": "Causing death by negligence",
+      "new_act": "BNS 2023",
+      "new_section": "106",
+      "new_title": "Causing death by negligence",
+      "change_type": "modified",
+      "summary": "Maximum imprisonment increased from 2 years to 5 years (up to 2 years for registered medical practitioners in medical procedures); BNS 106(2) adds up to 10 years for rash/negligent driving hit-and-run without reporting."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "323",
+      "old_title": "Punishment for voluntarily causing hurt",
+      "new_act": "BNS 2023",
+      "new_section": "115(2)",
+      "new_title": "Voluntarily causing hurt",
+      "change_type": "modified",
+      "summary": "Merges IPC 321 and 323 into BNS 115; increases maximum fine from Rs. 1,000 to Rs. 10,000."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "378",
+      "old_title": "Theft",
+      "new_act": "BNS 2023",
+      "new_section": "303(1)",
+      "new_title": "Theft",
+      "change_type": "modified",
+      "summary": "Retains theft definition; BNS 303(2) adds enhanced minimum 1-year rigorous imprisonment for repeat theft and community service option for first-time petty theft under Rs. 5,000 upon return of property."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "379",
+      "old_title": "Punishment for theft",
+      "new_act": "BNS 2023",
+      "new_section": "303(2)",
+      "new_title": "Theft",
+      "change_type": "modified",
+      "summary": "Combines definition and punishment in BNS 303; adds repeat-offender minimum sentence and community service option for first-time theft below Rs. 5,000."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "420",
+      "old_title": "Cheating and dishonestly inducing delivery of property",
+      "new_act": "BNS 2023",
+      "new_section": "318(4)",
+      "new_title": "Cheating",
+      "change_type": "renumbered_consolidated",
+      "summary": "IPC 415-420 consolidated under BNS Section 318; IPC 420 corresponds directly to BNS 318(4) with imprisonment up to 7 years and fine."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "499",
+      "old_title": "Defamation",
+      "new_act": "BNS 2023",
+      "new_section": "356(1)",
+      "new_title": "Defamation",
+      "change_type": "modified",
+      "summary": "Consolidates IPC 499 and 500 into BNS 356; introduces community service as an explicit sentencing option alongside simple imprisonment up to 2 years or fine."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "500",
+      "old_title": "Punishment for defamation",
+      "new_act": "BNS 2023",
+      "new_section": "356(2)",
+      "new_title": "Defamation",
+      "change_type": "modified",
+      "summary": "Adds community service as an alternative/additional punishment for defamation."
+    },
+    {
+      "old_act": "IPC",
+      "old_section": "506",
+      "old_title": "Punishment for criminal intimidation",
+      "new_act": "BNS 2023",
+      "new_section": "351(2)-(3)",
+      "new_title": "Criminal intimidation",
+      "change_type": "renumbered_consolidated",
+      "summary": "IPC 503 and 506 merged into BNS 351 with substantially identical punishment structure."
+    },
+    {
+      "old_act": "CrPC",
+      "old_section": "41",
+      "old_title": "When police may arrest without warrant",
+      "new_act": "BNSS 2023",
+      "new_section": "35",
+      "new_title": "When police may arrest without warrant",
+      "change_type": "modified",
+      "summary": "Consolidates CrPC 41 and 41A into BNSS 35; requires prior permission of DSP-rank officer for arrest in offences punishable up to 3 years where accused is infirm or aged 60+."
+    },
+    {
+      "old_act": "CrPC",
+      "old_section": "154",
+      "old_title": "Information in cognizable cases (FIR)",
+      "new_act": "BNSS 2023",
+      "new_section": "173",
+      "new_title": "Information in cognizable cases",
+      "change_type": "modified",
+      "summary": "Statutory recognition of Zero FIR (irrespective of territorial jurisdiction) and e-FIR (electronic communication signed within 3 days); preliminary inquiry within 14 days allowed for 3-7 year offences with DSP permission."
+    },
+    {
+      "old_act": "CrPC",
+      "old_section": "167",
+      "old_title": "Procedure when investigation cannot be completed in 24 hours",
+      "new_act": "BNSS 2023",
+      "new_section": "187",
+      "new_title": "Procedure when investigation cannot be completed in twenty-four hours",
+      "change_type": "modified",
+      "summary": "Police custody of 15 days can be sought in parts during the initial 40 or 60 days of the 60/90-day detention period."
+    },
+    {
+      "old_act": "CrPC",
+      "old_section": "438",
+      "old_title": "Direction for grant of bail to person apprehending arrest",
+      "new_act": "BNSS 2023",
+      "new_section": "482",
+      "new_title": "Direction for grant of bail to person apprehending arrest",
+      "change_type": "modified",
+      "summary": "Streamlines anticipatory bail factors while removing the old statutory proviso on interim orders/presence requirements found in state amendments."
+    },
+    {
+      "old_act": "CrPC",
+      "old_section": "482",
+      "old_title": "Saving of inherent powers of High Court",
+      "new_act": "BNSS 2023",
+      "new_section": "528",
+      "new_title": "Saving of inherent powers of High Court",
+      "change_type": "renumbered",
+      "summary": "Text preserved verbatim from CrPC 482 to BNSS 528."
+    },
+    {
+      "old_act": "IEA",
+      "old_section": "65B",
+      "old_title": "Admissibility of electronic records",
+      "new_act": "BSA 2023",
+      "new_section": "63",
+      "new_title": "Admissibility of electronic records",
+      "change_type": "modified",
+      "summary": "Expands electronic evidence to include semiconductor memory/smartphones/cloud servers and mandates dual certification (person in charge + expert) in the prescribed Schedule format."
+    }
+  ]
+}

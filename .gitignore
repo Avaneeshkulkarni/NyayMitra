@@ -1,0 +1,34 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Raw ingested data (large PDFs/dumps)
+data/raw/
+!data/raw/.gitkeep
+
+# Next.js UI
+ui/node_modules/
+ui/.next/
+ui/out/
+ui/next-env.d.ts
+
+# Logs & OS
+logs/
+*.log
+*.db
+.DS_Store
+Thumbs.db

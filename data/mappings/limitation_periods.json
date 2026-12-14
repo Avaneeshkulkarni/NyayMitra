@@ -1,0 +1,74 @@
+{
+  "case_types": {
+    "money_recovery_suit": {
+      "label": "Suit for recovery of money lent / contract debt",
+      "years": 3,
+      "days": 0,
+      "citation": "Limitation Act, 1963 — Schedule, Articles 19, 21 & 55",
+      "notes": "3 years from when the loan is made or breach of contract occurs."
+    },
+    "breach_of_contract": {
+      "label": "Suit for compensation for breach of contract",
+      "years": 3,
+      "days": 0,
+      "citation": "Limitation Act, 1963 — Schedule, Article 55",
+      "notes": "3 years from when the contract is broken or successive breaches cease."
+    },
+    "specific_performance": {
+      "label": "Suit for specific performance of a contract",
+      "years": 3,
+      "days": 0,
+      "citation": "Limitation Act, 1963 — Schedule, Article 54",
+      "notes": "3 years from the date fixed for performance, or when plaintiff has notice that performance is refused."
+    },
+    "possession_immovable_property": {
+      "label": "Suit for possession of immovable property based on title",
+      "years": 12,
+      "days": 0,
+      "citation": "Limitation Act, 1963 — Schedule, Article 65",
+      "notes": "12 years from when the possession of the defendant becomes adverse to the plaintiff."
+    },
+    "defamation_libel_slander": {
+      "label": "Suit for compensation for libel or slander",
+      "years": 1,
+      "days": 0,
+      "citation": "Limitation Act, 1963 — Schedule, Articles 75 & 76",
+      "notes": "1 year from when the libel is published or the words are spoken."
+    },
+    "consumer_complaint": {
+      "label": "Consumer complaint before District/State/National Commission",
+      "years": 2,
+      "days": 0,
+      "citation": "Consumer Protection Act, 2019 — Section 69",
+      "notes": "2 years from the date on which the cause of action has arisen (condonable for sufficient cause)."
+    },
+    "civil_appeal_high_court": {
+      "label": "Civil appeal to High Court from decree or order",
+      "years": 0,
+      "days": 90,
+      "citation": "Limitation Act, 1963 — Schedule, Article 116(a)",
+      "notes": "90 days from the date of the decree or order (excluding time to obtain certified copy under Section 12)."
+    },
+    "civil_appeal_lower_court": {
+      "label": "Civil appeal to any other court (District Court)",
+      "years": 0,
+      "days": 30,
+      "citation": "Limitation Act, 1963 — Schedule, Article 116(b)",
+      "notes": "30 days from the date of the decree or order."
+    },
+    "rti_first_appeal": {
+      "label": "RTI First Appeal to First Appellate Authority",
+      "years": 0,
+      "days": 30,
+      "citation": "Right to Information Act, 2005 — Section 19(1)",
+      "notes": "30 days from expiry of 30-day CPIO/SPIO response period or receipt of decision."
+    },
+    "rti_second_appeal": {
+      "label": "RTI Second Appeal to CIC / SIC",
+      "years": 0,
+      "days": 90,
+      "citation": "Right to Information Act, 2005 — Section 19(3)",
+      "notes": "90 days from the date on which the First Appellate decision should have been made or was received."
+    }
+  }
+}

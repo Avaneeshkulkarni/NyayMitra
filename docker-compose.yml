@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: nyayamitra-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nyayamitra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nyayamitra}
+      POSTGRES_DB: ${POSTGRES_DB:-nyayamitra}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nyayamitra} -d ${POSTGRES_DB:-nyayamitra}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  seed-init:
+    build:
+      context: .
+      target: python-base
+    container_name: nyayamitra-seed
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nyayamitra}:${POSTGRES_PASSWORD:-nyayamitra}@postgres:5432/${POSTGRES_DB:-nyayamitra}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "ingestion.pipelines.seed_sample"]
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      target: api
+    container_name: nyayamitra-api
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nyayamitra}:${POSTGRES_PASSWORD:-nyayamitra}@postgres:5432/${POSTGRES_DB:-nyayamitra}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seed-init:
+        condition: service_completed_successfully
+
+  mcp-server:
+    build:
+      context: .
+      target: mcp-server
+    container_name: nyayamitra-mcp
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nyayamitra}:${POSTGRES_PASSWORD:-nyayamitra}@postgres:5432/${POSTGRES_DB:-nyayamitra}
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8001
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seed-init:
+        condition: service_completed_successfully
+
+  ui:
+    build:
+      context: ./ui
+    container_name: nyayamitra-ui
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

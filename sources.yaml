@@ -1,0 +1,77 @@
+version: 1
+sources:
+  - id: indiacode
+    name: "India Code (Digital Repository of All Central and State Acts)"
+    category: statute
+    base_url: "https://www.indiacode.nic.in"
+    datasets:
+      - name: "Central Acts (Constitution, BNS 2023, BNSS 2023, BSA 2023, DPDP Act 2023, Consumer Protection Act 2019, IT Act 2000, Limitation Act 1963)"
+        url: "https://www.indiacode.nic.in/handle/123456789/1362"
+      - name: "State Acts"
+        url: "https://www.indiacode.nic.in/state-acts"
+    license_terms: >
+      Official Government of India legislative repository maintained by the Legislative Department,
+      Ministry of Law and Justice. Public legislative texts under Government Open Data / public domain
+      statutory publication; attribute source URL and act citation.
+    robots_notes: "Respect robots.txt, use polite rate limiting (>= 1 req/2s), set descriptive User-Agent, cache raw PDFs/HTML locally."
+    last_fetched: null
+    enabled: true
+
+  - id: aws_sc_judgments
+    name: "Indian Supreme Court Judgments (AWS Open Data Registry)"
+    category: judgment
+    base_url: "https://indian-supreme-court-judgments.s3.amazonaws.com"
+    s3_bucket: "indian-supreme-court-judgments"
+    s3_region: "ap-south-1"
+    license_terms: >
+      AWS Open Data Registry public dataset of Supreme Court of India judgments (compiled from e-SCR / SCI
+      public judgments, metadata under CC-BY-4.0 / public court records). Must retain case citation and court attribution.
+    robots_notes: "Public S3 bucket accessed via unsigned requests (--no-sign-request / anonymous S3). Download parquet metadata and yearly tar/zip batches idempotently."
+    last_fetched: null
+    enabled: true
+
+  - id: aws_hc_judgments
+    name: "Indian High Court Judgments (AWS Open Data Registry)"
+    category: judgment
+    base_url: "https://indian-high-court-judgments.s3.amazonaws.com"
+    s3_bucket: "indian-high-court-judgments"
+    s3_region: "ap-south-1"
+    license_terms: >
+      AWS Open Data Registry public dataset of Indian High Court judgments (eCourts public domain court
+      orders with metadata under CC-BY-4.0). Retain court, bench, and CNR/case citation attribution.
+    robots_notes: "Public S3 bucket accessed via unsigned requests. Filter by court code and year during ingestion."
+    last_fetched: null
+    enabled: true
+
+  - id: myscheme
+    name: "myScheme National Platform (Government of India)"
+    category: scheme
+    base_url: "https://www.myscheme.gov.in"
+    license_terms: >
+      Official National Platform for Government Schemes (NeGD / MeitY, Government of India). Public welfare
+      scheme information; attribute myscheme.gov.in and respective Ministry/State Department.
+    robots_notes: "Check robots.txt before automated fetch; respect rate limits; prefer official API/structured JSON endpoints or sample snapshots."
+    last_fetched: null
+    enabled: true
+
+  - id: data_gov_in
+    name: "Open Government Data (OGD) Platform India"
+    category: dataset
+    base_url: "https://data.gov.in"
+    license_terms: >
+      Published under the Government Open Data License - India (GODL). Attribution required:
+      source dataset title, Ministry/Department, and data.gov.in URL.
+    robots_notes: "Use official OGD API with registered API key or manual CSV/JSON catalog downloads; respect API rate limits."
+    last_fetched: null
+    enabled: true
+
+  - id: maharashtra_gr
+    name: "Government of Maharashtra GR Portal (Optional State Module)"
+    category: state_gr
+    base_url: "https://gr.maharashtra.gov.in"
+    license_terms: >
+      Official Government Resolutions (GRs) published by the Government of Maharashtra. Public administrative
+      orders; attribute GR unique code, department, and publication date.
+    robots_notes: "Optional module (disabled by default for faster core setup). Polite rate limiting and PDF OCR support for Marathi Devanagari GRs."
+    last_fetched: null
+    enabled: false

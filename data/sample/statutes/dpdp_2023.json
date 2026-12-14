@@ -1,0 +1,47 @@
+{
+  "external_id": "dpdp-act-2023-sample",
+  "act": "Digital Personal Data Protection Act, 2023",
+  "act_short": "DPDP Act 2023",
+  "year": 2023,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/22037",
+  "sections": [
+    {
+      "section": "4",
+      "chapter": "Chapter II: Obligations of Data Fiduciary",
+      "title": "Grounds for processing personal data",
+      "text": "(1) A person may process the personal data of a Data Principal only in accordance with the provisions of this Act and for a lawful purpose (a) for which the Data Principal has given her consent; or (b) for certain legitimate uses."
+    },
+    {
+      "section": "5",
+      "chapter": "Chapter II: Obligations of Data Fiduciary",
+      "title": "Notice",
+      "text": "(1) Every request made to a Data Principal for consent under section 6 shall be accompanied or preceded by a notice given by the Data Fiduciary informing the Data Principal of the personal data and the purpose for which it is proposed to be processed, the manner in which she may exercise her rights, and the manner of making a complaint to the Data Protection Board."
+    },
+    {
+      "section": "6",
+      "chapter": "Chapter II: Obligations of Data Fiduciary",
+      "title": "Consent",
+      "text": "(1) The consent given by the Data Principal shall be free, specific, informed, unconditional and unambiguous with a clear affirmative action, and shall signify an agreement to the processing of her personal data for the specified purpose and be limited to such personal data as is necessary for such specified purpose. (4) The Data Principal shall have the right to withdraw her consent at any time, with the ease of doing so comparable to the ease with which consent was given."
+    },
+    {
+      "section": "8",
+      "chapter": "Chapter II: Obligations of Data Fiduciary",
+      "title": "General obligations of Data Fiduciary",
+      "text": "(4) A Data Fiduciary shall implement appropriate technical and organisational measures to ensure effective observance of the provisions of this Act. (5) A Data Fiduciary shall protect personal data in its possession or under its control by taking reasonable security safeguards to prevent personal data breach. (6) In the event of a personal data breach, the Data Fiduciary shall give the Board and each affected Data Principal intimation of such breach."
+    },
+    {
+      "section": "9",
+      "chapter": "Chapter II: Obligations of Data Fiduciary",
+      "title": "Processing of personal data of children",
+      "text": "(1) The Data Fiduciary shall, before processing any personal data of a child or a person with disability who has a lawful guardian, obtain verifiable consent of the parent of such child or the lawful guardian. (3) A Data Fiduciary shall not undertake tracking or behavioural monitoring of children or targeted advertising directed at children."
+    },
+    {
+      "section": "12",
+      "chapter": "Chapter III: Rights and Duties of Data Principal",
+      "title": "Right to correction and erasure of personal data",
+      "text": "(1) A Data Principal shall have the right to correction, completion, updating and erasure of her personal data for the processing of which she has previously given consent, in accordance with any requirement or procedure under any law for the time being in force."
+    }
+  ]
+}

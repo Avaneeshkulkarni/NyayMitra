@@ -1,0 +1,29 @@
+{
+  "external_id": "arbitration-act-1996-sample",
+  "act": "Arbitration and Conciliation Act, 1996",
+  "act_short": "Arbitration Act 1996",
+  "year": 1996,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/1978",
+  "sections": [
+    {
+      "section": "7",
+      "chapter": "Part I, Chapter II: Arbitration Agreement",
+      "title": "Arbitration agreement",
+      "text": "(1) In this Part, 'arbitration agreement' means an agreement by the parties to submit to arbitration all or certain disputes which have arisen or which may arise between them in respect of a defined legal relationship, whether contractual or not. (3) An arbitration agreement shall be in writing."
+    },
+    {
+      "section": "11",
+      "chapter": "Part I, Chapter III: Composition of Arbitral Tribunal",
+      "title": "Appointment of arbitrators",
+      "text": "Subject to agreement of the parties, a person of any nationality may be an arbitrator; where a party fails to appoint an arbitrator within thirty days from receipt of a request, the Supreme Court or the High Court or designated arbitral institution may make the appointment."
+    },
+    {
+      "section": "34",
+      "chapter": "Part I, Chapter VII: Recourse Against Arbitral Award",
+      "title": "Application for setting aside arbitral award",
+      "text": "(1) Recourse to a Court against an arbitral award may be made only by an application for setting aside such award in accordance with sub-section (2) and sub-section (3). (3) An application for setting aside may not be made after three months have elapsed from the date on which the party making that application had received the arbitral award (extendable by a further 30 days on sufficient cause)."
+    }
+  ]
+}

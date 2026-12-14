@@ -1,0 +1,67 @@
+{
+  "external_id": "bns-2023-sample",
+  "act": "Bharatiya Nyaya Sanhita, 2023",
+  "act_short": "BNS 2023",
+  "year": 2023,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/20062",
+  "sections": [
+    {
+      "section": "101",
+      "chapter": "Chapter VI: Of Offences Affecting the Human Body",
+      "title": "Murder",
+      "old_law_equivalent": "IPC Section 300",
+      "text": "Except in the cases hereinafter excepted, culpable homicide is murder if the act by which the death is caused is done with the intention of causing death, or with the intention of causing such bodily injury as the offender knows to be likely to cause death, or if the bodily injury intended to be inflicted is sufficient in the ordinary course of nature to cause death."
+    },
+    {
+      "section": "103",
+      "chapter": "Chapter VI: Of Offences Affecting the Human Body",
+      "title": "Punishment for murder",
+      "old_law_equivalent": "IPC Section 302",
+      "text": "(1) Whoever commits murder shall be punished with death or imprisonment for life, and shall also be liable to fine. (2) When a group of five or more persons acting in concert commits murder on the ground of race, caste or community, sex, place of birth, language, personal belief or any other similar ground each member of such group shall be punished with death or with imprisonment for life, and shall also be liable to fine."
+    },
+    {
+      "section": "106",
+      "chapter": "Chapter VI: Of Offences Affecting the Human Body",
+      "title": "Causing death by negligence",
+      "old_law_equivalent": "IPC Section 304A",
+      "text": "(1) Whoever causes death of any person by doing any rash or negligent act not amounting to culpable homicide, shall be punished with imprisonment of either description for a term which may extend to five years, and shall also be liable to fine; and if such act is done by a registered medical practitioner while performing medical procedure, he shall be punished with imprisonment of either description for a term which may extend to two years, and shall also be liable to fine."
+    },
+    {
+      "section": "115",
+      "chapter": "Chapter VI: Of Offences Affecting the Human Body",
+      "title": "Voluntarily causing hurt",
+      "old_law_equivalent": "IPC Section 323",
+      "text": "(1) Whoever does any act with the intention of thereby causing hurt to any person, or with the knowledge that he is likely thereby to cause hurt to any person, and does thereby cause hurt to any person, is said voluntarily to cause hurt. (2) Whoever, except in the case provided for by sub-section (1) of section 122, voluntarily causes hurt, shall be punished with imprisonment of either description for a term which may extend to one year, or with fine which may extend to ten thousand rupees, or with both."
+    },
+    {
+      "section": "303",
+      "chapter": "Chapter XVII: Of Offences Against Property",
+      "title": "Theft",
+      "old_law_equivalent": "IPC Section 378 & 379",
+      "text": "(1) Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft. (2) Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to three years, or with fine, or with both; and for second or subsequent conviction shall be punished with rigorous imprisonment for a term which shall not be less than one year but which may extend to five years and with fine."
+    },
+    {
+      "section": "318",
+      "chapter": "Chapter XVII: Of Offences Against Property",
+      "title": "Cheating",
+      "old_law_equivalent": "IPC Section 415 & 420",
+      "text": "(1) Whoever, by deceiving any person, fraudulently or dishonestly induces the person so deceived to deliver any property to any person, or to consent that any person shall retain any property, is said to cheat. (4) Whoever cheats and thereby dishonestly induces the person deceived to deliver any property to any person shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine."
+    },
+    {
+      "section": "351",
+      "chapter": "Chapter XIX: Of Criminal Intimidation, Insult, Annoyance, Defamation",
+      "title": "Criminal intimidation",
+      "old_law_equivalent": "IPC Section 503 & 506",
+      "text": "(1) Whoever threatens another by any means, with any injury to his person, reputation or property, or to the person or reputation of any one in whom that person is interested, with intent to cause alarm to that person, or to cause that person to do any act which he is not legally bound to do, commits criminal intimidation."
+    },
+    {
+      "section": "356",
+      "chapter": "Chapter XIX: Of Criminal Intimidation, Insult, Annoyance, Defamation",
+      "title": "Defamation",
+      "old_law_equivalent": "IPC Section 499 & 500",
+      "text": "(1) Whoever, by words either spoken or intended to be read, or by signs or by visible representations, makes or publishes in any manner, any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation of such person, is said to defame that person. (2) Whoever defames another shall be punished with simple imprisonment for a term which may extend to two years, or with fine, or with both, or with community service."
+    }
+  ]
+}

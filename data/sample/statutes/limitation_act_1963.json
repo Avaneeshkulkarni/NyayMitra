@@ -1,0 +1,29 @@
+{
+  "external_id": "limitation-act-1963-sample",
+  "act": "Limitation Act, 1963",
+  "act_short": "Limitation Act 1963",
+  "year": 1963,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/1565",
+  "sections": [
+    {
+      "section": "3",
+      "chapter": "Part II: Limitation of Suits, Appeals and Applications",
+      "title": "Bar of limitation",
+      "text": "(1) Subject to the provisions contained in sections 4 to 24 (inclusive), every suit instituted, appeal preferred, and application made after the prescribed period shall be dismissed, although limitation has not been set up as a defence."
+    },
+    {
+      "section": "5",
+      "chapter": "Part II: Limitation of Suits, Appeals and Applications",
+      "title": "Extension of prescribed period in certain cases",
+      "text": "Any appeal or any application, other than an application under any of the provisions of Order XXI of the Code of Civil Procedure, 1908, may be admitted after the prescribed period, if the appellant or the applicant satisfies the court that he had sufficient cause for not preferring the appeal or making the application within such period."
+    },
+    {
+      "section": "12",
+      "chapter": "Part III: Computation of Period of Limitation",
+      "title": "Exclusion of time in legal proceedings",
+      "text": "(1) In computing the period of limitation for any suit, appeal or application, the day from which such period is to be reckoned, shall be excluded. (2) In computing the period of limitation for an appeal or an application for leave to appeal or for revision or for review of a judgment, the day on which the judgment complained of was pronounced and the time requisite for obtaining a copy of the decree, sentence or order appealed from or sought to be revised or reviewed shall be excluded."
+    }
+  ]
+}

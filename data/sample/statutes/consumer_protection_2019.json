@@ -1,0 +1,29 @@
+{
+  "external_id": "consumer-protection-act-2019-sample",
+  "act": "Consumer Protection Act, 2019",
+  "act_short": "CPA 2019",
+  "year": 2019,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/15256",
+  "sections": [
+    {
+      "section": "2(9)",
+      "chapter": "Chapter I: Preliminary",
+      "title": "Consumer rights",
+      "text": "Consumer rights includes (i) the right to be protected against the marketing of goods, products or services which are hazardous to life and property; (ii) the right to be informed about the quality, quantity, potency, purity, standard and price of goods, products or services; (iii) the right to be assured, wherever possible, access to a variety of goods, products or services at competitive prices; (iv) the right to be heard and to be assured that consumer's interests will receive due consideration; (v) the right to seek redressal against unfair trade practice or restrictive trade practices; and (vi) the right to consumer awareness."
+    },
+    {
+      "section": "34",
+      "chapter": "Chapter IV: Consumer Disputes Redressal Commission",
+      "title": "Jurisdiction of District Commission",
+      "text": "(1) Subject to the other provisions of this Act, the District Commission shall have jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees (revised pecuniary threshold notified under rules: up to 50 lakh rupees for District Commission, 50 lakh to 2 crore rupees for State Commission, above 2 crore rupees for National Commission). (2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction the opposite party resides or carries on business, or the cause of action arises, or the complainant resides or personally works for gain."
+    },
+    {
+      "section": "69",
+      "chapter": "Chapter IV: Consumer Disputes Redressal Commission",
+      "title": "Limitation period",
+      "text": "(1) The District Commission, the State Commission or the National Commission shall not admit a complaint unless it is filed within two years from the date on which the cause of action has arisen. (2) Notwithstanding anything contained in sub-section (1), a complaint may be entertained after the period specified if the complainant satisfies the Commission that he had sufficient cause for not filing the complaint within such period."
+    }
+  ]
+}

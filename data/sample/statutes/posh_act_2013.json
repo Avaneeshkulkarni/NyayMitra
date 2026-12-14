@@ -1,0 +1,23 @@
+{
+  "external_id": "posh-act-2013-sample",
+  "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+  "act_short": "POSH Act 2013",
+  "year": 2013,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/2104",
+  "sections": [
+    {
+      "section": "4",
+      "chapter": "Chapter II: Constitution of Internal Complaints Committee",
+      "title": "Constitution of Internal Complaints Committee",
+      "text": "(1) Every employer of a workplace shall, by an order in writing, constitute a Committee to be known as the 'Internal Complaints Committee': Provided that where the offices or administrative units of the workplace are located at different places or divisional or sub-divisional level, the Internal Committee shall be constituted at all administrative units or offices where ten or more employees are employed."
+    },
+    {
+      "section": "9",
+      "chapter": "Chapter IV: Complaint",
+      "title": "Complaint of sexual harassment",
+      "text": "(1) Any aggrieved woman may make, in writing, a complaint of sexual harassment at workplace to the Internal Committee if so constituted, or the Local Committee, in case it is not so constituted, within a period of three months from the date of incident and in case of a series of incidents, within a period of three months from the date of last incident."
+    }
+  ]
+}

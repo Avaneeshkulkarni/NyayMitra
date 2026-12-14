@@ -1,0 +1,41 @@
+{
+  "external_id": "indian-contract-act-1872-sample",
+  "act": "Indian Contract Act, 1872",
+  "act_short": "Contract Act 1872",
+  "year": 1872,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/2187",
+  "sections": [
+    {
+      "section": "10",
+      "chapter": "Chapter II: Of Contracts, Voidable Contracts and Void Agreements",
+      "title": "What agreements are contracts",
+      "text": "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void."
+    },
+    {
+      "section": "23",
+      "chapter": "Chapter II: Of Contracts, Voidable Contracts and Void Agreements",
+      "title": "What considerations and objects are lawful, and what not",
+      "text": "The consideration or object of an agreement is lawful, unless it is forbidden by law; or is of such a nature that, if permitted, it would defeat the provisions of any law; or is fraudulent; or involves or implies injury to the person or property of another; or the Court regards it as immoral, or opposed to public policy."
+    },
+    {
+      "section": "27",
+      "chapter": "Chapter II: Of Contracts, Voidable Contracts and Void Agreements",
+      "title": "Agreement in restraint of trade, void",
+      "text": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void. Exception 1: One who sells the good-will of a business may agree with the buyer to refrain from carrying on a similar business, within specified local limits, so long as the buyer carries on a like business therein."
+    },
+    {
+      "section": "73",
+      "chapter": "Chapter VI: Of the Consequences of Breach of Contract",
+      "title": "Compensation for loss or damage caused by breach of contract",
+      "text": "When a contract has been broken, the party who suffers by such breach is entitled to receive, from the party who has broken the contract, compensation for any loss or damage caused to him thereby, which naturally arose in the usual course of things from such breach, or which the parties knew, when they made the contract, to be likely to result from the breach of it."
+    },
+    {
+      "section": "74",
+      "chapter": "Chapter VI: Of the Consequences of Breach of Contract",
+      "title": "Compensation for breach of contract where penalty stipulated for",
+      "text": "When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "state": "Central",
+    "category": "Agriculture & Farmers",
+    "language": "en",
+    "summary": "Income support of Rs. 6,000 per year in three equal instalments of Rs. 2,000 to eligible landholding farmer families across India.",
+    "eligibility_rules": {
+      "summary": "Landholding farmer families with cultivable land; excludes institutional landholders, constitutional post holders, income-tax payers, and serving/retired government employees (except MTS/Class IV).",
+      "min_age": 18,
+      "occupations": ["farmer", "agriculturist"],
+      "landholding_required": true,
+      "excludes_income_tax_payer": true
+    },
+    "benefits": [
+      "Rs. 6,000 per year transferred via DBT in three four-monthly instalments of Rs. 2,000"
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Land ownership records (RoR / Khatauni / 7-12 extract)",
+      "Bank account details linked with Aadhaar",
+      "Mobile number for e-KYC"
+    ],
+    "application_steps": [
+      "Visit pmkisan.gov.in or nearest Common Service Centre (CSC)",
+      "Select 'New Farmer Registration' and enter Aadhaar number and state",
+      "Complete OTP verification and fill land/bank details",
+      "Complete e-KYC via Aadhaar OTP or biometric at CSC",
+      "Track approval status through State/District Nodal Officer"
+    ],
+    "official_url": "https://pmkisan.gov.in"
+  },
+  {
+    "id": "ayushman-bharat-pmjay",
+    "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+    "ministry": "Ministry of Health and Family Welfare",
+    "state": "Central",
+    "category": "Health & Insurance",
+    "language": "en",
+    "summary": "Cashless secondary and tertiary hospitalization cover of up to Rs. 5 lakh per family per year at empanelled public and private hospitals.",
+    "eligibility_rules": {
+      "summary": "Economically vulnerable families listed in SECC-2011 deprivation/occupational categories, and all senior citizens aged 70+ irrespective of income (under PM-JAY Vaya Vandana).",
+      "max_income": 250000,
+      "senior_citizen_universal_age": 70,
+      "categories": ["BPL", "SC", "ST", "OBC", "General", "EWS"]
+    },
+    "benefits": [
+      "Rs. 5,00,000 health insurance cover per family per year for hospitalization",
+      "Covers pre-existing diseases from day one with cashless treatment"
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Ration Card or SECC family ID",
+      "PM-JAY / Ayushman Card"
+    ],
+    "application_steps": [
+      "Check eligibility on beneficiary.nha.gov.in using mobile or Aadhaar",
+      "Complete e-KYC to generate Ayushman Card",
+      "Visit an empanelled hospital with Ayushman Card and Aadhaar"
+    ],
+    "official_url": "https://pmjay.gov.in"
+  },
+  {
+    "id": "pm-awas-yojana-urban",
+    "name": "Pradhan Mantri Awas Yojana - Urban (PMAY-U 2.0)",
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "state": "Central",
+    "category": "Housing",
+    "language": "en",
+    "summary": "Financial assistance and interest subsidy to urban EWS, LIG, and MIG families who do not own a pucca house anywhere in India.",
+    "eligibility_rules": {
+      "summary": "Urban families belonging to EWS (income up to Rs. 3 lakh), LIG (up to Rs. 6 lakh), or MIG (up to Rs. 9 lakh) with no pucca house in India.",
+      "min_age": 18,
+      "max_income": 900000,
+      "residence_type": "urban"
+    },
+    "benefits": [
+      "Interest subsidy under ISS or beneficiary-led construction assistance up to Rs. 2.5 lakh"
+    ],
+    "documents_required": [
+      "Aadhaar Card of all family members",
+      "Income certificate",
+      "Bank passbook",
+      "Affidavit confirming no pucca house ownership in India"
+    ],
+    "application_steps": [
+      "Apply online via pmaymis.gov.in or local Urban Local Body (ULB) / CSC",
+      "Upload Aadhaar, income proof, and land/property documents if applicable",
+      "Track verification by ULB and State Level Nodal Agency"
+    ],
+    "official_url": "https://pmaymis.gov.in"
+  },
+  {
+    "id": "sukanya-samriddhi-yojana",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "ministry": "Ministry of Finance",
+    "state": "Central",
+    "category": "Women & Child Savings",
+    "language": "en",
+    "summary": "Small-savings scheme for the girl child offering high tax-free interest and EEE tax benefits under Section 80C.",
+    "eligibility_rules": {
+      "summary": "Girl child below 10 years of age; account opened by parent or legal guardian (maximum two girl children per family, except twins/triplets).",
+      "max_age": 9,
+      "gender": "female"
+    },
+    "benefits": [
+      "Government-backed tax-free compound interest on deposits from Rs. 250 to Rs. 1.5 lakh per financial year",
+      "Partial withdrawal up to 50% permitted at age 18 for higher education"
+    ],
+    "documents_required": [
+      "Girl child's Birth Certificate",
+      "Parent/Guardian Aadhaar & PAN",
+      "Address proof and passport-size photographs"
+    ],
+    "application_steps": [
+      "Visit any India Post office or authorized public/private bank branch",
+      "Submit Form SSY-1 with birth certificate and guardian KYC",
+      "Deposit minimum Rs. 250 to activate account"
+    ],
+    "official_url": "https://www.nsiindia.gov.in"
+  },
+  {
+    "id": "pm-mudra-yojana",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "ministry": "Ministry of Finance",
+    "state": "Central",
+    "category": "Business & Entrepreneurship",
+    "language": "en",
+    "summary": "Collateral-free institutional credit for non-corporate, non-farm small/micro enterprises across Shishu, Kishor, Tarun, and Tarun Plus categories.",
+    "eligibility_rules": {
+      "summary": "Any Indian citizen with a viable business plan for non-farm income-generating micro/small enterprise activity (manufacturing, trading, services, allied agriculture).",
+      "min_age": 18,
+      "occupations": ["entrepreneur", "self-employed", "artisan", "vendor", "shopkeeper", "small_business"]
+    },
+    "benefits": [
+      "Collateral-free loans: Shishu (up to Rs. 50,000), Kishor (Rs. 50,001 to Rs. 5 lakh), Tarun (Rs. 5 lakh to Rs. 10 lakh), Tarun Plus (up to Rs. 20 lakh for previous Tarun repayers)"
+    ],
+    "documents_required": [
+      "Aadhaar & PAN Card",
+      "Address proof & business registration/Udyam certificate (if available)",
+      "Quotation of machinery/equipment and 6-month bank statement"
+    ],
+    "application_steps": [
+      "Apply online via JanSamarth portal (jansamarth.in) or udyamimitra.in or visit a bank branch",
+      "Submit business profile and KYC documents",
+      "Complete bank appraisal for collateral-free sanction"
+    ],
+    "official_url": "https://www.mudra.org.in"
+  },
+  {
+    "id": "atal-pension-yojana",
+    "name": "Atal Pension Yojana (APY)",
+    "ministry": "Ministry of Finance",
+    "state": "Central",
+    "category": "Social Security & Pension",
+    "language": "en",
+    "summary": "Guaranteed minimum monthly pension of Rs. 1,000 to Rs. 5,000 after age 60 for unorganised sector workers.",
+    "eligibility_rules": {
+      "summary": "Indian citizens aged 18 to 40 years with a savings bank or post office account who are not income-tax payers.",
+      "min_age": 18,
+      "max_age": 40,
+      "excludes_income_tax_payer": true
+    },
+    "benefits": [
+      "Guaranteed monthly pension of Rs. 1,000, Rs. 2,000, Rs. 3,000, Rs. 4,000, or Rs. 5,000 from age 60",
+      "Spouse pension continuation and corpus return to nominee"
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Active Savings Bank / Post Office Account",
+      "Mobile number for SMS alerts"
+    ],
+    "application_steps": [
+      "Approach your bank branch or net-banking/mobile banking portal",
+      "Fill APY registration form and choose monthly pension slab",
+      "Enable auto-debit mandate from savings account"
+    ],
+    "official_url": "https://www.npscra.nsdl.co.in"
+  },
+  {
+    "id": "pm-ujjwala-yojana",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY 2.0)",
+    "ministry": "Ministry of Petroleum and Natural Gas",
+    "state": "Central",
+    "category": "Energy & Welfare",
+    "language": "en",
+    "summary": "Deposit-free LPG connection with first refill and stove support for adult women of poor households.",
+    "eligibility_rules": {
+      "summary": "Adult woman (18+) belonging to SECC/SC/ST/PMAY/AAY/forest-dweller/backward-class poor households without an existing LPG connection in the household.",
+      "min_age": 18,
+      "gender": "female",
+      "max_income": 200000
+    },
+    "benefits": [
+      "Deposit-free LPG connection (Rs. 1,600 support), free first LPG refill and hotplate stove"
+    ],
+    "documents_required": [
+      "Aadhaar Card (e-KYC)",
+      "Ration Card / self-declaration for migrant families",
+      "Bank account details and passport photo"
+    ],
+    "application_steps": [
+      "Apply online via pmuy.gov.in or visit nearest LPG distributor (Indane/HP/BharatGas)",
+      "Submit KYC and family declaration",
+      "Receive connection verification and cylinder installation"
+    ],
+    "official_url": "https://www.pmuy.gov.in"
+  },
+  {
+    "id": "stand-up-india",
+    "name": "Stand-Up India Scheme",
+    "ministry": "Ministry of Finance",
+    "state": "Central",
+    "category": "Business & Entrepreneurship",
+    "language": "en",
+    "summary": "Bank loans between Rs. 10 lakh and Rs. 1 crore to at least one SC/ST borrower and one woman borrower per bank branch for greenfield enterprises.",
+    "eligibility_rules": {
+      "summary": "SC/ST and/or women entrepreneurs aged 18+ setting up a greenfield enterprise in manufacturing, services, trading, or agri-allied sectors (51%+ shareholding for non-individual entities).",
+      "min_age": 18,
+      "categories": ["SC", "ST"],
+      "gender_or_category_rule": "Woman OR SC/ST"
+    },
+    "benefits": [
+      "Composite bank loan from Rs. 10 lakh to Rs. 1 crore with repayment up to 7 years and RuPay debit card for working capital"
+    ],
+    "documents_required": [
+      "Identity & Address proof (Aadhaar/PAN)",
+      "SC/ST Caste Certificate (if applicable)",
+      "Project report & business incorporation documents"
+    ],
+    "application_steps": [
+      "Register on standupmitra.in or visit nearest scheduled commercial bank branch",
+      "Complete handholding/project preparation if needed",
+      "Submit loan application and collateral/Credit Guarantee Fund details"
+    ],
+    "official_url": "https://www.standupmitra.in"
+  },
+  {
+    "id": "nsp-post-matric-scholarship",
+    "name": "National Scholarship Portal (NSP) Post-Matric Scholarship",
+    "ministry": "Ministry of Social Justice and Empowerment / Tribal Affairs / Education",
+    "state": "Central",
+    "category": "Education & Scholarships",
+    "language": "en",
+    "summary": "Financial assistance covering tuition fees and maintenance allowance for SC/ST/OBC/Minority/EWS students pursuing post-matriculation studies.",
+    "eligibility_rules": {
+      "summary": "Students enrolled in Class 11 through PhD in recognized institutions whose annual family income is within prescribed limits (typically Rs. 2.5 lakh for SC/ST, Rs. 1-2.5 lakh for OBC/Minority).",
+      "min_age": 15,
+      "max_age": 35,
+      "max_income": 250000,
+      "occupations": ["student"],
+      "categories": ["SC", "ST", "OBC", "EWS", "Minority"]
+    },
+    "benefits": [
+      "Reimbursement of compulsory non-refundable fees and monthly maintenance allowance via DBT"
+    ],
+    "documents_required": [
+      "Aadhaar Card & OTR (One Time Registration)",
+      "Previous year marksheet and bonafide student certificate",
+      "Family income certificate & caste certificate",
+      "Bank account seeded with Aadhaar"
+    ],
+    "application_steps": [
+      "Complete One Time Registration (OTR) on scholarships.gov.in",
+      "Select eligible Post-Matric scholarship scheme and upload documents",
+      "Submit for Institute Nodal Officer and State verification"
+    ],
+    "official_url": "https://scholarships.gov.in"
+  },
+  {
+    "id": "maharashtra-majhi-ladki-bahin",
+    "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+    "ministry": "Women and Child Development Department, Government of Maharashtra",
+    "state": "Maharashtra",
+    "category": "Women Welfare",
+    "language": "en",
+    "summary": "Monthly direct financial assistance of Rs. 1,500 to eligible women aged 21 to 65 in Maharashtra from low-income families.",
+    "eligibility_rules": {
+      "summary": "Women residents of Maharashtra aged 21 to 65 years with annual family income not exceeding Rs. 2.5 lakh; excludes income-tax payers and regular government employees.",
+      "min_age": 21,
+      "max_age": 65,
+      "max_income": 250000,
+      "gender": "female",
+      "states": ["Maharashtra"]
+    },
+    "benefits": [
+      "Rs. 1,500 per month transferred directly to Aadhaar-linked bank account"
+    ],
+    "documents_required": [
+      "Aadhaar Card",
+      "Maharashtra Domicile Certificate (or 15-year residence proof / ration card / voter ID)",
+      "Family Income Certificate (up to Rs. 2.5 lakh) or Yellow/Orange Ration Card",
+      "Bank passbook linked to Aadhaar"
+    ],
+    "application_steps": [
+      "Apply via ladakibahin.maharashtra.gov.in, Nari Shakti Doot app, or local Anganwadi/Setu centre",
+      "Upload Aadhaar, domicile/ration card, and income proof",
+      "Complete e-KYC and await scrutiny approval"
+    ],
+    "official_url": "https://ladakibahin.maharashtra.gov.in"
+  }
+]

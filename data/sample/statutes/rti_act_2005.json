@@ -1,0 +1,29 @@
+{
+  "external_id": "rti-act-2005-sample",
+  "act": "Right to Information Act, 2005",
+  "act_short": "RTI Act 2005",
+  "year": 2005,
+  "jurisdiction": "Central",
+  "language": "en",
+  "source_url": "https://www.indiacode.nic.in/handle/123456789/2065",
+  "sections": [
+    {
+      "section": "6",
+      "chapter": "Chapter II: Right to Information and Obligations of Public Authorities",
+      "title": "Request for obtaining information",
+      "text": "(1) A person, who desires to obtain any information under this Act, shall make a request in writing or through electronic means in English or Hindi or in the official language of the area in which the application is being made, accompanying such fee as may be prescribed, to the Central Public Information Officer or State Public Information Officer. (2) An applicant making request for information shall not be required to give any reason for requesting the information or any other personal details except those that may be necessary for contacting him."
+    },
+    {
+      "section": "7",
+      "chapter": "Chapter II: Right to Information and Obligations of Public Authorities",
+      "title": "Disposal of request",
+      "text": "(1) Subject to the proviso to sub-section (2) of section 5 or the proviso to sub-section (3) of section 6, the Central Public Information Officer or State Public Information Officer, as the case may be, on receipt of a request under section 6 shall, as expeditiously as possible, and in any case within thirty days of the receipt of the request, either provide the information on payment of such fee as may be prescribed or reject the request for any of the reasons specified in sections 8 and 9: Provided that where the information sought for concerns the life or liberty of a person, the same shall be provided within forty-eight hours of the receipt of the request."
+    },
+    {
+      "section": "19",
+      "chapter": "Chapter V: Powers and Functions of the Information Commissions, Appeal and Penalties",
+      "title": "Appeal",
+      "text": "(1) Any person who, does not receive a decision within the time specified in sub-section (1) or clause (a) of sub-section (3) of section 7, or is aggrieved by a decision of the Central Public Information Officer or State Public Information Officer, as the case may be, may within thirty days from the expiry of such period or from the receipt of such a decision prefer an appeal to such officer who is senior in rank to the Central Public Information Officer or State Public Information Officer (First Appellate Authority). (3) A second appeal against the decision under sub-section (1) shall lie within ninety days from the date on which the decision should have been made or was actually received, with the Central Information Commission or the State Information Commission."
+    }
+  ]
+}

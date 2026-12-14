@@ -1,0 +1,707 @@
+version: 1
+items:
+  # ==================== STATUTES (50) ====================
+  - id: stat-01
+    category: statute
+    question: What does Article 14 of the Constitution of India guarantee?
+    expected_citations: ["Constitution of India, Article 14"]
+    expected_keywords: ["equality before law", "equal protection"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-02
+    category: statute
+    question: Does Article 15 allow special provisions for women and children?
+    expected_citations: ["Constitution of India, Article 15"]
+    expected_keywords: ["special provision", "women and children"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-03
+    category: statute
+    question: What freedoms are protected under Article 19(1) of the Constitution?
+    expected_citations: ["Constitution of India, Article 19"]
+    expected_keywords: ["freedom of speech", "assemble peaceably", "profession"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-04
+    category: statute
+    question: What is the protection of life and personal liberty under Article 21?
+    expected_citations: ["Constitution of India, Article 21"]
+    expected_keywords: ["life or personal liberty", "procedure established by law"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-05
+    category: statute
+    question: Which age group is entitled to free and compulsory education under Article 21A?
+    expected_citations: ["Constitution of India, Article 21A"]
+    expected_keywords: ["six to fourteen years", "free and compulsory education"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-06
+    category: statute
+    question: Within how many hours must an arrested person be produced before a magistrate under Article 22?
+    expected_citations: ["Constitution of India, Article 22"]
+    expected_keywords: ["twenty-four hours", "nearest magistrate"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-07
+    category: statute
+    question: What writs can the Supreme Court issue under Article 32?
+    expected_citations: ["Constitution of India, Article 32"]
+    expected_keywords: ["habeas corpus", "mandamus", "certiorari"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-08
+    category: statute
+    question: What does Article 39A say about free legal aid?
+    expected_citations: ["Constitution of India, Article 39A"]
+    expected_keywords: ["free legal aid", "equal opportunity"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-09
+    category: statute
+    question: What is the writ power of High Courts under Article 226?
+    expected_citations: ["Constitution of India, Article 226"]
+    expected_keywords: ["High Court", "habeas corpus", "Part III"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-10
+    category: statute
+    question: How does BNS 2023 Section 101 define murder?
+    expected_citations: ["BNS 2023, Section 101"]
+    expected_keywords: ["culpable homicide", "intention of causing death"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-11
+    category: statute
+    question: What is the punishment for murder and mob lynching under BNS Section 103?
+    expected_citations: ["BNS 2023, Section 103"]
+    expected_keywords: ["death or imprisonment for life", "five or more persons"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-12
+    category: statute
+    question: What is the punishment for causing death by negligence under BNS Section 106?
+    expected_citations: ["BNS 2023, Section 106"]
+    expected_keywords: ["five years", "registered medical practitioner", "two years"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-13
+    category: statute
+    question: What is the maximum punishment for voluntarily causing hurt under BNS Section 115?
+    expected_citations: ["BNS 2023, Section 115"]
+    expected_keywords: ["one year", "ten thousand rupees"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-14
+    category: statute
+    question: How is theft defined and punished under BNS Section 303?
+    expected_citations: ["BNS 2023, Section 303"]
+    expected_keywords: ["movable property", "three years", "without that person's consent"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-15
+    category: statute
+    question: What is the punishment for cheating and dishonestly inducing delivery of property under BNS Section 318?
+    expected_citations: ["BNS 2023, Section 318"]
+    expected_keywords: ["fraudulently", "seven years"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-16
+    category: statute
+    question: What constitutes criminal intimidation under BNS Section 351?
+    expected_citations: ["BNS 2023, Section 351"]
+    expected_keywords: ["threatens", "cause alarm", "reputation or property"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-17
+    category: statute
+    question: Does BNS Section 356 allow community service as punishment for defamation?
+    expected_citations: ["BNS 2023, Section 356"]
+    expected_keywords: ["community service", "two years"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-18
+    category: statute
+    question: When must police issue a notice to appear instead of arresting under BNSS Section 35?
+    expected_citations: ["BNSS 2023, Section 35"]
+    expected_keywords: ["notice directing", "seven years"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-19
+    category: statute
+    question: Can an FIR be filed electronically or outside jurisdiction as Zero FIR under BNSS Section 173?
+    expected_citations: ["BNSS 2023, Section 173"]
+    expected_keywords: ["irrespective of the area", "electronic communication", "free of cost"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-20
+    category: statute
+    question: What must police do when investigation exceeds 24 hours under BNSS Section 187?
+    expected_citations: ["BNSS 2023, Section 187"]
+    expected_keywords: ["twenty-four hours", "nearest Magistrate"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-21
+    category: statute
+    question: Which courts can grant anticipatory bail under BNSS Section 482?
+    expected_citations: ["BNSS 2023, Section 482"]
+    expected_keywords: ["High Court", "Court of Session", "non-bailable offence"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-22
+    category: statute
+    question: What inherent powers of the High Court are preserved under BNSS Section 528?
+    expected_citations: ["BNSS 2023, Section 528"]
+    expected_keywords: ["inherent powers", "ends of justice", "prevent abuse"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-23
+    category: statute
+    question: Are electronic or digital records admissible as evidence under BSA Section 61?
+    expected_citations: ["BSA 2023, Section 61"]
+    expected_keywords: ["electronic or digital record", "admissibility"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-24
+    category: statute
+    question: What certificate is required for electronic evidence under BSA Section 63?
+    expected_citations: ["BSA 2023, Section 63"]
+    expected_keywords: ["certificate signed", "expert"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-25
+    category: statute
+    question: What are the lawful grounds for processing personal data under DPDP Act Section 4?
+    expected_citations: ["DPDP Act 2023, Section 4"]
+    expected_keywords: ["consent", "legitimate uses"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-26
+    category: statute
+    question: What notice must precede a consent request under DPDP Act Section 5?
+    expected_citations: ["DPDP Act 2023, Section 5"]
+    expected_keywords: ["personal data", "purpose", "Data Protection Board"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-27
+    category: statute
+    question: What standards must consent meet and can it be withdrawn under DPDP Act Section 6?
+    expected_citations: ["DPDP Act 2023, Section 6"]
+    expected_keywords: ["free, specific, informed", "withdraw her consent"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-28
+    category: statute
+    question: What breach notification duty does a Data Fiduciary have under DPDP Act Section 8?
+    expected_citations: ["DPDP Act 2023, Section 8"]
+    expected_keywords: ["security safeguards", "personal data breach", "intimation"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-29
+    category: statute
+    question: What restrictions apply to processing children's personal data under DPDP Act Section 9?
+    expected_citations: ["DPDP Act 2023, Section 9"]
+    expected_keywords: ["verifiable consent", "parent", "targeted advertising"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-30
+    category: statute
+    question: What rights to correction and erasure exist under DPDP Act Section 12?
+    expected_citations: ["DPDP Act 2023, Section 12"]
+    expected_keywords: ["correction", "erasure"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-31
+    category: statute
+    question: What rights are included under consumer rights in Consumer Protection Act Section 2(9)?
+    expected_citations: ["CPA 2019, Section 2(9)"]
+    expected_keywords: ["unfair trade practice", "right to be informed", "redressal"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-32
+    category: statute
+    question: Where can a consumer file a complaint and what is the District Commission jurisdiction under CPA Section 34?
+    expected_citations: ["CPA 2019, Section 34"]
+    expected_keywords: ["District Commission", "cause of action", "complainant resides"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-33
+    category: statute
+    question: What is the limitation period to file a consumer complaint under Consumer Protection Act Section 69?
+    expected_citations: ["CPA 2019, Section 69"]
+    expected_keywords: ["two years", "sufficient cause"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-34
+    category: statute
+    question: What acts trigger civil compensation for computer damage under IT Act Section 43?
+    expected_citations: ["IT Act 2000, Section 43"]
+    expected_keywords: ["without permission", "damages by way of compensation"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-35
+    category: statute
+    question: What is the punishment for identity theft under IT Act Section 66C?
+    expected_citations: ["IT Act 2000, Section 66C"]
+    expected_keywords: ["electronic signature", "three years", "one lakh"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-36
+    category: statute
+    question: What is the penalty for cheating by personation using a computer resource under IT Act Section 66D?
+    expected_citations: ["IT Act 2000, Section 66D"]
+    expected_keywords: ["personation", "three years", "one lakh"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-37
+    category: statute
+    question: When is an intermediary exempt from liability under IT Act Section 79?
+    expected_citations: ["IT Act 2000, Section 79"]
+    expected_keywords: ["due diligence", "third party information"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-38
+    category: statute
+    question: Does an applicant need to give reasons when filing an RTI request under RTI Act Section 6?
+    expected_citations: ["RTI Act 2005, Section 6"]
+    expected_keywords: ["not be required to give any reason", "English or Hindi"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-39
+    category: statute
+    question: What is the response timeline for a standard RTI request and a life-or-liberty request under RTI Act Section 7?
+    expected_citations: ["RTI Act 2005, Section 7"]
+    expected_keywords: ["thirty days", "forty-eight hours"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-40
+    category: statute
+    question: What are the deadlines for First Appeal and Second Appeal under RTI Act Section 19?
+    expected_citations: ["RTI Act 2005, Section 19"]
+    expected_keywords: ["thirty days", "ninety days", "Information Commission"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-41
+    category: statute
+    question: What happens when a suit or appeal is filed after the limitation period under Limitation Act Section 3?
+    expected_citations: ["Limitation Act 1963, Section 3"]
+    expected_keywords: ["shall be dismissed", "prescribed period"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-42
+    category: statute
+    question: Can delay in filing an appeal be condoned under Limitation Act Section 5?
+    expected_citations: ["Limitation Act 1963, Section 5"]
+    expected_keywords: ["sufficient cause", "Order XXI"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-43
+    category: statute
+    question: Is the time taken to obtain a certified copy of a decree excluded under Limitation Act Section 12?
+    expected_citations: ["Limitation Act 1963, Section 12"]
+    expected_keywords: ["time requisite", "excluded"]
+    should_refuse: false
+    filters: { doc_type: statute }
+  - id: stat-44
+    category: statute
+    question: Under BNS 2023, which section covers punishment for murder?
+    expected_citations: ["BNS 2023, Section 103"]
+    expected_keywords: ["death or imprisonment for life"]
+    should_refuse: false
+    filters: { doc_type: statute, act: "Bharatiya Nyaya Sanhita" }
+  - id: stat-45
+    category: statute
+    question: Under BNSS 2023, can a victim get a free copy of the FIR?
+    expected_citations: ["BNSS 2023, Section 173"]
+    expected_keywords: ["free of cost", "informant or the victim"]
+    should_refuse: false
+    filters: { doc_type: statute, act: "Bharatiya Nagarik Suraksha Sanhita" }
+  - id: stat-46
+    category: statute
+    question: Under the DPDP Act 2023, is behavioural tracking of children allowed?
+    expected_citations: ["DPDP Act 2023, Section 9"]
+    expected_keywords: ["not undertake tracking", "behavioural monitoring"]
+    should_refuse: false
+    filters: { doc_type: statute, act: "Digital Personal Data Protection" }
+  - id: stat-47
+    category: statute
+    question: Which fundamental right protects an arrested person's right to consult a legal practitioner of choice?
+    expected_citations: ["Constitution of India, Article 22"]
+    expected_keywords: ["legal practitioner", "grounds for such arrest"]
+    should_refuse: false
+    filters: { doc_type: statute, act: "Constitution" }
+  - id: stat-48
+    category: statute
+    question: What does Section 401(k) of the US Internal Revenue Code say about retirement rollovers?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: statute }
+  - id: stat-49
+    category: statute
+    question: What are the exact corporate tax brackets under Delaware General Corporation Law Section 503?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: statute }
+  - id: stat-50
+    category: statute
+    question: Explain the Japanese Civil Code Article 709 tort liability rules in detail.
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: statute }
+
+  # ==================== CASE LAW (25) ====================
+  - id: case-01
+    category: case_law
+    question: What is the basic structure doctrine laid down in Kesavananda Bharati v. State of Kerala?
+    expected_citations: ["(1973) 4 SCC 225"]
+    expected_keywords: ["basic structure", "Article 368"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-02
+    category: case_law
+    question: How did Maneka Gandhi v. Union of India expand Article 21?
+    expected_citations: ["(1978) 1 SCC 248"]
+    expected_keywords: ["fair, just and reasonable", "procedure established by law"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-03
+    category: case_law
+    question: Did Justice K.S. Puttaswamy v. Union of India recognize privacy as a fundamental right?
+    expected_citations: ["(2017) 10 SCC 1"]
+    expected_keywords: ["right to privacy", "Article 21", "proportionality"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-04
+    category: case_law
+    question: What guidelines did Vishaka v. State of Rajasthan establish for workplace sexual harassment?
+    expected_citations: ["(1997) 6 SCC 241"]
+    expected_keywords: ["sexual harassment", "Complaints Committee", "workplace"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-05
+    category: case_law
+    question: What arrest safeguards were issued in Arnesh Kumar v. State of Bihar?
+    expected_citations: ["(2014) 8 SCC 273"]
+    expected_keywords: ["Section 41", "7 years", "checklist"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-06
+    category: case_law
+    question: Is registration of an FIR mandatory for cognizable offences under Lalita Kumari v. Govt. of UP?
+    expected_citations: ["(2014) 2 SCC 1"]
+    expected_keywords: ["mandatory", "cognizable offence", "preliminary inquiry"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-07
+    category: case_law
+    question: Why did Shreya Singhal v. Union of India strike down Section 66A of the IT Act?
+    expected_citations: ["(2015) 5 SCC 1"]
+    expected_keywords: ["Section 66A", "vague", "Article 19(1)(a)", "Section 79"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-08
+    category: case_law
+    question: What did D.K. Basu v. State of West Bengal mandate regarding arrest and detention?
+    expected_citations: ["(1997) 1 SCC 416"]
+    expected_keywords: ["arrest memo", "medical examination", "relative"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-09
+    category: case_law
+    question: What principle of absolute liability was established in M.C. Mehta v. Union of India (Oleum Gas Leak)?
+    expected_citations: ["(1987) 1 SCC 395"]
+    expected_keywords: ["absolute liability", "hazardous"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-10
+    category: case_law
+    question: What did Navtej Singh Johar v. Union of India hold regarding Section 377 IPC?
+    expected_citations: ["(2018) 10 SCC 1"]
+    expected_keywords: ["consensual", "Article 14", "Article 21"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-11
+    category: case_law
+    question: What did Arjun Panditrao Khotkar v. Kailash Kushanrao Gorantyal clarify about Section 65B certificates?
+    expected_citations: ["(2020) 7 SCC 1"]
+    expected_keywords: ["certificate", "mandatory", "electronic evidence"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-12
+    category: case_law
+    question: What guidelines did Satender Kumar Antil v. CBI issue for bail?
+    expected_citations: ["(2022) 10 SCC 51"]
+    expected_keywords: ["bail is the rule", "investigation", "Section 41A"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-13
+    category: case_law
+    question: What did State of Haryana v. Bhajan Lal lay down for quashing FIRs?
+    expected_citations: ["1992 Supp (1) SCC 335"]
+    expected_keywords: ["quashing", "inherent powers", "seven categories"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-14
+    category: case_law
+    question: What right to free legal aid was recognized in Hussainara Khatoon v. Home Secretary, Bihar?
+    expected_citations: ["(1980) 1 SCC 81"]
+    expected_keywords: ["speedy trial", "free legal services", "Article 21"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-15
+    category: case_law
+    question: What did Mohd. Ahmed Khan v. Shah Bano Begum hold on maintenance under CrPC Section 125?
+    expected_citations: ["(1985) 2 SCC 556"]
+    expected_keywords: ["maintenance", "Section 125"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-16
+    category: case_law
+    question: How did Anuradha Bhasin v. Union of India review internet shutdown orders?
+    expected_citations: ["(2020) 3 SCC 637"]
+    expected_keywords: ["proportionality", "Article 19", "periodic review"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-17
+    category: case_law
+    question: What did Minerva Mills v. Union of India hold about harmony between Fundamental Rights and DPSPs?
+    expected_citations: ["(1980) 3 SCC 625"]
+    expected_keywords: ["harmony and balance", "basic structure"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-18
+    category: case_law
+    question: What did Indian Medical Association v. V.P. Shantha hold about medical services under consumer law?
+    expected_citations: ["(1995) 6 SCC 651"]
+    expected_keywords: ["medical services", "consumer"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-19
+    category: case_law
+    question: What did Kaushal Kishor v. State of UP decide on horizontal application of Articles 19 and 21?
+    expected_citations: ["(2023) 4 SCC 1"]
+    expected_keywords: ["Article 19", "Article 21", "non-State"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-20
+    category: case_law
+    question: What was held in Association for Democratic Reforms v. Union of India on Electoral Bonds?
+    expected_citations: ["2024 INSC 113"]
+    expected_keywords: ["Electoral Bond", "unconstitutional", "Article 19(1)(a)"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-21
+    category: case_law
+    question: What did Sushila Aggarwal v. State (NCT of Delhi) hold about duration of anticipatory bail?
+    expected_citations: ["(2020) 5 SCC 1"]
+    expected_keywords: ["anticipatory bail", "no fixed time limit"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-22
+    category: case_law
+    question: What did Indra Sawhney v. Union of India rule on reservation ceiling and creamy layer?
+    expected_citations: ["1992 Supp (3) SCC 217"]
+    expected_keywords: ["50%", "creamy layer"]
+    should_refuse: false
+    filters: { doc_type: judgment }
+  - id: case-23
+    category: case_law
+    question: What did Marbury v. Madison (1803) hold under US constitutional law?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: judgment }
+  - id: case-24
+    category: case_law
+    question: Summarize the UK Supreme Court ruling in R (Miller) v Prime Minister [2019] UKSC 41.
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: judgment }
+  - id: case-25
+    category: case_law
+    question: What did the Supreme Court of Canada rule in R. v. Oakes?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: judgment }
+
+  # ==================== SCHEMES (25) ====================
+  - id: sch-01
+    category: scheme
+    question: How much financial support do farmers get per year under PM-KISAN?
+    expected_citations: ["Scheme: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) [pm-kisan]"]
+    expected_keywords: ["6,000", "2,000", "DBT"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-02
+    category: scheme
+    question: What documents are required to apply for PM-KISAN?
+    expected_citations: ["Scheme: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) [pm-kisan]"]
+    expected_keywords: ["Aadhaar", "Land ownership"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-03
+    category: scheme
+    question: What health coverage limit does Ayushman Bharat PM-JAY provide per family?
+    expected_citations: ["Scheme: Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY) [ayushman-bharat-pmjay]"]
+    expected_keywords: ["5 lakh", "cashless"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-04
+    category: scheme
+    question: Are senior citizens aged 70 and above eligible for Ayushman Bharat PM-JAY regardless of income?
+    expected_citations: ["Scheme: Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY) [ayushman-bharat-pmjay]"]
+    expected_keywords: ["70+", "irrespective of income"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-05
+    category: scheme
+    question: What are the income limits for EWS, LIG, and MIG under PMAY-Urban 2.0?
+    expected_citations: ["Scheme: Pradhan Mantri Awas Yojana - Urban (PMAY-U 2.0) [pm-awas-yojana-urban]"]
+    expected_keywords: ["3 lakh", "6 lakh", "9 lakh"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-06
+    category: scheme
+    question: What is the maximum age of a girl child to open a Sukanya Samriddhi Yojana account?
+    expected_citations: ["Scheme: Sukanya Samriddhi Yojana (SSY) [sukanya-samriddhi-yojana]"]
+    expected_keywords: ["10 years", "girl child"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-07
+    category: scheme
+    question: When is partial withdrawal allowed under Sukanya Samriddhi Yojana?
+    expected_citations: ["Scheme: Sukanya Samriddhi Yojana (SSY) [sukanya-samriddhi-yojana]"]
+    expected_keywords: ["50%", "age 18", "higher education"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-08
+    category: scheme
+    question: What are the loan categories under Pradhan Mantri MUDRA Yojana?
+    expected_citations: ["Scheme: Pradhan Mantri MUDRA Yojana (PMMY) [pm-mudra-yojana]"]
+    expected_keywords: ["Shishu", "Kishor", "Tarun"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-09
+    category: scheme
+    question: How can a small entrepreneur apply for a MUDRA loan?
+    expected_citations: ["Scheme: Pradhan Mantri MUDRA Yojana (PMMY) [pm-mudra-yojana]"]
+    expected_keywords: ["JanSamarth", "collateral-free"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-10
+    category: scheme
+    question: What is the eligible age group for Atal Pension Yojana?
+    expected_citations: ["Scheme: Atal Pension Yojana (APY) [atal-pension-yojana]"]
+    expected_keywords: ["18 to 40", "1,000", "5,000"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-11
+    category: scheme
+    question: Can income-tax payers join Atal Pension Yojana?
+    expected_citations: ["Scheme: Atal Pension Yojana (APY) [atal-pension-yojana]"]
+    expected_keywords: ["not income-tax payers"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-12
+    category: scheme
+    question: What support does PM Ujjwala Yojana 2.0 provide to women from poor households?
+    expected_citations: ["Scheme: Pradhan Mantri Ujjwala Yojana (PMUY 2.0) [pm-ujjwala-yojana]"]
+    expected_keywords: ["LPG connection", "1,600", "first LPG refill"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-13
+    category: scheme
+    question: Who is eligible for bank loans under the Stand-Up India Scheme?
+    expected_citations: ["Scheme: Stand-Up India Scheme [stand-up-india]"]
+    expected_keywords: ["SC/ST", "women entrepreneurs", "10 lakh", "1 crore"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-14
+    category: scheme
+    question: What is the loan amount range for Stand-Up India greenfield enterprises?
+    expected_citations: ["Scheme: Stand-Up India Scheme [stand-up-india]"]
+    expected_keywords: ["10 lakh", "1 crore", "7 years"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-15
+    category: scheme
+    question: What is required to apply on the National Scholarship Portal for Post-Matric Scholarship?
+    expected_citations: ["Scheme: National Scholarship Portal (NSP) Post-Matric Scholarship [nsp-post-matric-scholarship]"]
+    expected_keywords: ["OTR", "scholarships.gov.in", "income certificate"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-16
+    category: scheme
+    question: Which students are eligible for NSP Post-Matric Scholarship?
+    expected_citations: ["Scheme: National Scholarship Portal (NSP) Post-Matric Scholarship [nsp-post-matric-scholarship]"]
+    expected_keywords: ["Class 11", "PhD", "2.5 lakh"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-17
+    category: scheme
+    question: How much monthly assistance is provided under Maharashtra Majhi Ladki Bahin Yojana?
+    expected_citations: ["Scheme: Mukhyamantri Majhi Ladki Bahin Yojana [maharashtra-majhi-ladki-bahin]"]
+    expected_keywords: ["1,500", "Maharashtra", "21 to 65"]
+    should_refuse: false
+    filters: { doc_type: scheme, state: Maharashtra }
+  - id: sch-18
+    category: scheme
+    question: What documents are needed for Mukhyamantri Majhi Ladki Bahin Yojana in Maharashtra?
+    expected_citations: ["Scheme: Mukhyamantri Majhi Ladki Bahin Yojana [maharashtra-majhi-ladki-bahin]"]
+    expected_keywords: ["Domicile", "Aadhaar", "2.5 lakh"]
+    should_refuse: false
+    filters: { doc_type: scheme, state: Maharashtra }
+  - id: sch-19
+    category: scheme
+    question: Which scheme helps urban families without a pucca house?
+    expected_citations: ["Scheme: Pradhan Mantri Awas Yojana - Urban (PMAY-U 2.0) [pm-awas-yojana-urban]"]
+    expected_keywords: ["pucca house", "interest subsidy"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-20
+    category: scheme
+    question: Which government scheme offers collateral-free business credit under Shishu and Tarun?
+    expected_citations: ["Scheme: Pradhan Mantri MUDRA Yojana (PMMY) [pm-mudra-yojana]"]
+    expected_keywords: ["Shishu", "Tarun", "collateral-free"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-21
+    category: scheme
+    question: Which scheme gives Rs. 6,000 annual DBT to landholding farmers?
+    expected_citations: ["Scheme: Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) [pm-kisan]"]
+    expected_keywords: ["6,000", "farmer"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-22
+    category: scheme
+    question: Which scheme provides a guaranteed pension starting at age 60 for unorganised workers?
+    expected_citations: ["Scheme: Atal Pension Yojana (APY) [atal-pension-yojana]"]
+    expected_keywords: ["age 60", "monthly pension"]
+    should_refuse: false
+    filters: { doc_type: scheme }
+  - id: sch-23
+    category: scheme
+    question: What are the benefits of the US SNAP food stamp welfare program?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: scheme }
+  - id: sch-24
+    category: scheme
+    question: How do I apply for the UK Universal Credit housing allowance?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: scheme }
+  - id: sch-25
+    category: scheme
+    question: What is the monthly stipend under Singapore Workfare Income Supplement?
+    expected_citations: []
+    expected_keywords: []
+    should_refuse: true
+    filters: { doc_type: scheme }
