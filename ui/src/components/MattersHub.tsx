@@ -103,7 +103,7 @@ export function MattersHub({ token, initialMatterId = null }: Props) {
       opposition_party: newOpp,
       summary: newSummary,
     });
-    const m = res.matter as Record<string, unknown>;
+    const m = res.matter as unknown as Record<string, unknown>;
     setNewTitle("");
     setNewSummary("");
     setMode("list");
@@ -120,7 +120,7 @@ export function MattersHub({ token, initialMatterId = null }: Props) {
       subject,
       message_body: messageBody,
     });
-    const m = res.matter as Record<string, unknown>;
+    const m = res.matter as unknown as Record<string, unknown>;
     setMessageBody("");
     setMode("list");
     await refreshList();

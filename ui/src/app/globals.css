@@ -1,58 +1,267 @@
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
+  --surface-elevated: #ffffff;
   --surface-alt: #f1f5f9;
+  --surface-hover: #f1f5f9;
+  --sidebar-bg: #f8fafc;
   --text: #0f172a;
-  --text-muted: #475569;
-  --border: #cbd5e1;
-  --accent: #1d4ed8;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
   --accent-text: #ffffff;
+
   --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
   --danger-text: #b91c1c;
   --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
   --warn-text: #b45309;
   --ok-bg: #ecfdf5;
+  --ok-border: #a7f3d0;
   --ok-text: #047857;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --info-text: #1d4ed8;
+
+  /* 5-color Document Highlighting tokens (Light) */
+  --hl-red-bg: #fee2e2;
+  --hl-red-border: #dc2626;
+  --hl-orange-bg: #ffedd5;
+  --hl-orange-border: #ea580c;
+  --hl-yellow-bg: #fef9c3;
+  --hl-yellow-border: #ca8a04;
+  --hl-blue-bg: #dbeafe;
+  --hl-blue-border: #2563eb;
+  --hl-green-bg: #dcfce7;
+  --hl-green-border: #16a34a;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
 }
 
 [data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-alt: #1e293b;
+  --bg: #090d16;
+  --surface: #0f172a;
+  --surface-elevated: #1e293b;
+  --surface-alt: #162033;
+  --surface-hover: #1e293b;
+  --sidebar-bg: #0b1120;
   --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --border: #334155;
+  --border: #1e293b;
+  --border-strong: #334155;
   --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.14);
   --accent-text: #ffffff;
-  --danger-bg: #450a0a;
+
+  --danger-bg: rgba(220, 38, 38, 0.16);
+  --danger-border: rgba(248, 113, 113, 0.35);
   --danger-text: #fca5a5;
-  --warn-bg: #451a03;
+  --warn-bg: rgba(217, 119, 6, 0.16);
+  --warn-border: rgba(251, 191, 36, 0.35);
   --warn-text: #fcd34d;
-  --ok-bg: #064e3b;
+  --ok-bg: rgba(5, 150, 105, 0.16);
+  --ok-border: rgba(52, 211, 153, 0.35);
   --ok-text: #6ee7b7;
+  --info-bg: rgba(59, 130, 246, 0.16);
+  --info-border: rgba(96, 165, 250, 0.35);
+  --info-text: #93c5fd;
+
+  /* 5-color Document Highlighting tokens (Dark - high legibility) */
+  --hl-red-bg: rgba(239, 68, 68, 0.25);
+  --hl-red-border: #f87171;
+  --hl-orange-bg: rgba(249, 115, 22, 0.25);
+  --hl-orange-border: #fb923c;
+  --hl-yellow-bg: rgba(234, 179, 8, 0.24);
+  --hl-yellow-border: #facc15;
+  --hl-blue-bg: rgba(59, 130, 246, 0.25);
+  --hl-blue-border: #60a5fa;
+  --hl-green-bg: rgba(34, 197, 94, 0.24);
+  --hl-green-border: #4ade80;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.6);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  padding: 0;
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
-  transition: background 0.2s ease, color 0.2s ease;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
   font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 button {
   font-family: inherit;
+}
+
+.nm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.nm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.nm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.nm-btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.nm-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.nm-btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.nm-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.nm-btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.nm-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.nm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.nm-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-alt) 25%,
+    var(--surface-hover) 50%,
+    var(--surface-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: nm-shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+@keyframes nm-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.nm-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.nm-sidebar {
+  width: 252px;
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+}
+
+.nm-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nm-mobile-only {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nm-sidebar {
+    position: fixed;
+    left: -270px;
+    transition: left 0.22s ease;
+    box-shadow: var(--shadow-lg);
+  }
+  .nm-sidebar.open {
+    left: 0;
+  }
+  .nm-mobile-only {
+    display: inline-flex;
+  }
 }

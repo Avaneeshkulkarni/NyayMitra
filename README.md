@@ -8,6 +8,53 @@
 
 ---
 
+## How to Start the App Locally (Every Time)
+
+Every time you want to run NyayaMitra on your Windows machine, open **two PowerShell terminals** inside the project folder (`NyayMitra`) and follow these steps:
+
+### Step 1: Start the Backend API (Terminal 1)
+
+```powershell
+cd C:\Users\avane\OneDrive\Desktop\Projects\NyayMitra
+.venv\Scripts\python.exe -m uvicorn api.main:app --reload --port 8000
+```
+
+Wait until you see: `Uvicorn running on http://127.0.0.1:8000`.
+*(Verify health anytime at `http://localhost:8000/health` or API docs at `http://localhost:8000/docs`.)*
+
+### Step 2: Start the Frontend UI (Terminal 2)
+
+```powershell
+cd C:\Users\avane\OneDrive\Desktop\Projects\NyayMitra\ui
+npm run dev
+```
+
+Wait until you see: `Ready in ...` on `http://localhost:3000`.
+
+### Step 3: Open the App in Your Browser
+
+Open **[http://localhost:3000](http://localhost:3000)**, then **Sign Up** for a lawyer account (or **Sign In** with your existing credentials).
+
+### Optional: Start the MCP Server (Terminal 3)
+
+Only needed if you want to connect external MCP clients (e.g., Claude Desktop / Cursor) over HTTP:
+
+```powershell
+cd C:\Users\avane\OneDrive\Desktop\Projects\NyayMitra
+.venv\Scripts\python.exe -m mcp_server.server --transport streamable-http --port 8001
+```
+
+### Stopping the App
+
+Press **`Ctrl + C`** in each running terminal window.
+
+> **First-time setup note:** If you ever set up on a fresh machine without `.venv`, `ui/node_modules`, or `nyayamitra.db`, run:
+> 1. `uv sync --extra dev` and `uv pip install pymupdf python-docx`
+> 2. Copy `.env.example` to `.env` and add your `GEMINI_API_KEY`
+> 3. `cd ui; npm install`
+
+---
+
 ## Key Capabilities
 
 1. **Understand Indian Laws in Simple Language**: Search Central/State Acts (Constitution, BNS 2023, BNSS 2023, BSA 2023, DPDP Act 2023, CPA 2019, IT Act 2000, RTI Act 2005, Limitation Act 1963), map old IPC/CrPC/IEA sections to BNS/BNSS/BSA, and simplify legal text with readability scores.

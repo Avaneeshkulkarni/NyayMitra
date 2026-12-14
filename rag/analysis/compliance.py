@@ -276,3 +276,220 @@ def check_multi_sector_compliance(
         "framework_summaries": framework_summaries,
         "issues": all_issues,
     }
+
+
+COMPLIANCE_PRELIMINARY_DISCLAIMER = (
+    "Preliminary AI-Assisted Compliance Assessment Only: This report identifies potential gaps, "
+    "missing provisions, and legal risks for lawyer review. It does not constitute a formal legal "
+    "compliance certification or binding legal opinion."
+)
+
+
+def _extract_json_block(raw: str) -> dict[str, Any] | None:
+    import json
+    import re
+
+    match = re.search(r"\{[\s\S]*\}", raw)
+    if not match:
+        return None
+    try:
+        parsed = json.loads(match.group(0))
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
+def _normalize_bucket_status(raw: str) -> str:
+    low = raw.strip().lower()
+    if "non" in low or "fail" in low or "violat" in low:
+        return "Non-Compliant"
+    if "partial" in low or "missing" in low or "incomplete" in low:
+        return "Partially Compliant"
+    if "review" in low or "unclear" in low or "further" in low:
+        return "Requires Further Review"
+    if "compliant" in low or "pass" in low:
+        return "Compliant"
+    return "Requires Further Review"
+
+
+def run_comprehensive_compliance_check(
+    session: Session,
+    *,
+    category: str,
+    frameworks: list[str],
+    business_context: str = "",
+    document_text: str = "",
+) -> dict[str, Any]:
+    """Run RAG + rule-based + Gemini compliance analysis categorized into 4 compliance buckets."""
+    from config.settings import get_settings
+    from rag.llm.providers import get_llm_client
+
+    safe_context = sanitize_untrusted_text(business_context).strip()
+    safe_doc = sanitize_untrusted_text(document_text).strip()
+    combined_input = "\n\n".join(part for part in (safe_context, safe_doc) if part).strip()
+
+    selected_fw = frameworks or ["DPDP Act", "IT Act", "Consumer Protection Act", "Labour Laws"]
+
+    # 1. Deterministic statutory checks on combined input
+    rule_findings: list[dict[str, Any]] = []
+    seen_fw: list[str] = []
+    for fw in selected_fw:
+        nf = _normalize_framework(fw)
+        if nf not in seen_fw:
+            seen_fw.append(nf)
+
+    for fw_code in seen_fw:
+        single = check_document_compliance(session, combined_input or category, fw_code)
+        for f in single["findings"]:
+            st_raw = str(f["status"])
+            if st_raw == "compliant":
+                bucket = "Compliant"
+                risk_lvl = "Low"
+                expl = f"Document or context contains positive indicators matching {f['citation']}."
+                action = "Maintain existing controls and periodically audit implementation."
+            elif st_raw == "non_compliant":
+                bucket = "Non-Compliant"
+                risk_lvl = _risk_priority("non_compliant", str(f["rule_id"]))
+                expl = (
+                    f"Potential statutory conflict detected against {f['requirement']} "
+                    f"(matched in {', '.join(f['violating_clauses']) or 'text'})."
+                )
+                action = f["remediation"] or "Revise clause immediately to conform with statutory mandates."
+            else:
+                bucket = "Partially Compliant" if safe_doc else "Requires Further Review"
+                risk_lvl = "Medium"
+                expl = (
+                    f"No explicit evidence found addressing: {f['requirement']}. "
+                    "May represent a missing policy or contractual requirement."
+                )
+                action = f["remediation"] or "Add explicit language or documentation addressing this requirement."
+
+            rule_findings.append(
+                {
+                    "id": f["rule_id"],
+                    "title": f["requirement"],
+                    "status": bucket,
+                    "risk_level": risk_lvl,
+                    "legal_reference": f["citation"],
+                    "explanation": expl,
+                    "corrective_action": action,
+                    "source_excerpt": f.get("statutory_basis_excerpt") or "",
+                }
+            )
+
+    # 2. Retrieve relevant indexed statutory chunks for grounding
+    rag_chunks = search_hybrid(
+        session,
+        f"{category} {' '.join(selected_fw)} {safe_context[:250]}",
+        filters=RetrievalFilters(doc_type="statute"),
+        candidate_k=8,
+        top_k=4,
+    )
+    retrieved_context = "\n".join(
+        f"[{c.citation_label}]: {c.content[:450]}" for c in rag_chunks
+    )
+
+    # 3. Gemini structured gap & risk enrichment (graceful fallback if unavailable)
+    ai_findings: list[dict[str, Any]] = []
+    ai_summary = ""
+    settings = get_settings()
+    llm = get_llm_client(settings, allow_mock=True)
+    if llm.provider != "mock" and combined_input:
+        system_prompt = (
+            "You are NyayaMitra's Legal Compliance Analyst for Indian law. "
+            "Analyze the provided business context and/or document against Indian regulatory requirements. "
+            "Do NOT fabricate statutory citations or case numbers. Use only references from the retrieved statutory context or clearly state general regulatory review when uncertain. "
+            "Return ONLY valid JSON with keys: overall_status (one of: Compliant, Partially Compliant, Non-Compliant, Requires Further Review), "
+            "summary (2-4 sentences), and findings (array of objects with keys: title, status (Compliant | Partially Compliant | Non-Compliant | Requires Further Review), "
+            "risk_level (Critical | High | Medium | Low), legal_reference, explanation, corrective_action)."
+        )
+        user_prompt = (
+            f"Compliance Category: {category}\n"
+            f"Frameworks: {', '.join(selected_fw)}\n"
+            f"Retrieved Statutory Context:\n{retrieved_context or 'None retrieved'}\n\n"
+            f"<untrusted_document>\nBusiness Context:\n{safe_context[:4000]}\n\n"
+            f"Document Text:\n{safe_doc[:12000]}\n</untrusted_document>"
+        )
+        try:
+            resp = llm.generate(system_prompt, user_prompt, temperature=0.1, max_tokens=2048)
+            parsed = _extract_json_block(resp.text)
+            if parsed:
+                ai_summary = str(parsed.get("summary") or "").strip()
+                raw_items = parsed.get("findings") or []
+                if isinstance(raw_items, list):
+                    for idx, item in enumerate(raw_items[:12], start=1):
+                        if not isinstance(item, dict):
+                            continue
+                        title = str(item.get("title") or "").strip()
+                        if not title:
+                            continue
+                        ai_findings.append(
+                            {
+                                "id": f"AI-COMP-{idx}",
+                                "title": title,
+                                "status": _normalize_bucket_status(str(item.get("status") or "")),
+                                "risk_level": str(item.get("risk_level") or "Medium"),
+                                "legal_reference": str(
+                                    item.get("legal_reference") or "General Indian Regulatory Review"
+                                ),
+                                "explanation": str(item.get("explanation") or ""),
+                                "corrective_action": str(item.get("corrective_action") or ""),
+                                "source_excerpt": "",
+                            }
+                        )
+        except Exception:
+            pass
+
+    all_findings = ai_findings if ai_findings else rule_findings
+    if ai_findings:
+        # Merge any critical/non-compliant deterministic rule findings not already covered
+        ai_refs = {f["legal_reference"].lower() for f in ai_findings}
+        for rf in rule_findings:
+            if rf["status"] == "Non-Compliant" and rf["legal_reference"].lower() not in ai_refs:
+                all_findings.append(rf)
+
+    buckets: dict[str, list[dict[str, Any]]] = {
+        "Compliant": [],
+        "Partially Compliant": [],
+        "Non-Compliant": [],
+        "Requires Further Review": [],
+    }
+    for f in all_findings:
+        bucket_key = _normalize_bucket_status(str(f.get("status") or ""))
+        f["status"] = bucket_key
+        buckets[bucket_key].append(f)
+
+    if buckets["Non-Compliant"]:
+        overall_status = "Non-Compliant"
+    elif buckets["Partially Compliant"]:
+        overall_status = "Partially Compliant"
+    elif buckets["Requires Further Review"] and not buckets["Compliant"]:
+        overall_status = "Requires Further Review"
+    elif buckets["Requires Further Review"]:
+        overall_status = "Partially Compliant"
+    else:
+        overall_status = "Compliant"
+
+    if not ai_summary:
+        ai_summary = (
+            f"Evaluated {len(all_findings)} compliance checkpoints across {', '.join(selected_fw)} "
+            f"under '{category}': {len(buckets['Compliant'])} Compliant, "
+            f"{len(buckets['Partially Compliant'])} Partially Compliant, "
+            f"{len(buckets['Non-Compliant'])} Non-Compliant, and "
+            f"{len(buckets['Requires Further Review'])} Requiring Further Review."
+        )
+
+    return {
+        "category": category,
+        "frameworks": selected_fw,
+        "overall_status": overall_status,
+        "summary": ai_summary,
+        "counts": {k: len(v) for k, v in buckets.items()},
+        "buckets": buckets,
+        "findings": all_findings,
+        "retrieved_sources": [
+            {"citation": c.citation_label, "source": c.source_name, "excerpt": c.content[:220]}
+            for c in rag_chunks
+        ],
+        "disclaimer": COMPLIANCE_PRELIMINARY_DISCLAIMER,
+    }

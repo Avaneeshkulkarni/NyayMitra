@@ -189,7 +189,7 @@ class CaseCitation(Base):
 
 
 class User(Base):
-    """Registered Lawyer or Admin user with Bar Council verification status."""
+    """Registered Lawyer or Admin user with Bar Council verification status and profile."""
 
     __tablename__ = "users"
 
@@ -203,10 +203,34 @@ class User(Base):
     verification_status: Mapped[str] = mapped_column(Text, nullable=False, default="pending")
     sanad_filename: Mapped[str | None] = mapped_column(Text)
     sanad_path: Mapped[str | None] = mapped_column(Text)
+    phone: Mapped[str | None] = mapped_column(Text)
+    designation: Mapped[str | None] = mapped_column(Text)
+    years_experience: Mapped[int | None] = mapped_column(Integer)
+    specialization: Mapped[str | None] = mapped_column(Text)
+    office_address: Mapped[str | None] = mapped_column(Text)
+    bio: Mapped[str | None] = mapped_column(Text)
+    avatar_filename: Mapped[str | None] = mapped_column(Text)
+    avatar_path: Mapped[str | None] = mapped_column(Text)
+    preferences_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, onupdate=_utcnow
+    )
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     matters: Mapped[list[Matter]] = relationship(
+        back_populates="owner", cascade="all, delete-orphan"
+    )
+    contacts: Mapped[list[Contact]] = relationship(
+        back_populates="owner", cascade="all, delete-orphan"
+    )
+    conversations: Mapped[list[ChatConversation]] = relationship(
+        back_populates="owner", cascade="all, delete-orphan"
+    )
+    compliance_reports: Mapped[list[ComplianceReport]] = relationship(
+        back_populates="owner", cascade="all, delete-orphan"
+    )
+    analyzed_documents: Mapped[list[AnalyzedDocument]] = relationship(
         back_populates="owner", cascade="all, delete-orphan"
     )
 
@@ -222,14 +246,22 @@ class Matter(Base):
     )
     title: Mapped[str] = mapped_column(Text, nullable=False)
     case_number: Mapped[str | None] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(Text, nullable=False, default="Civil")
+    case_type: Mapped[str] = mapped_column(Text, nullable=False, default="Litigation")
+    court_name: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    filing_date: Mapped[str | None] = mapped_column(Text)
+    next_hearing_date: Mapped[str | None] = mapped_column(Text)
     source_channel: Mapped[str] = mapped_column(Text, nullable=False, default="manual")
     confidentiality: Mapped[str] = mapped_column(Text, nullable=False, default="confidential")
     status: Mapped[str] = mapped_column(Text, nullable=False, default="active")
     priority: Mapped[str] = mapped_column(Text, nullable=False, default="medium")
     summary: Mapped[str] = mapped_column(Text, nullable=False, default="")
     own_party: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    client_email: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    client_phone: Mapped[str] = mapped_column(Text, nullable=False, default="")
     opposition_party: Mapped[str] = mapped_column(Text, nullable=False, default="")
     strategy_notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    important_notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
     compliance_summary: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     updated_at: Mapped[datetime] = mapped_column(
@@ -270,23 +302,30 @@ class MatterDocument(Base):
 
 
 class MatterEvent(Base):
-    """Court hearing, filing deadline, or client meeting event."""
+    """Court hearing, filing deadline, client meeting, or standalone consultation."""
 
     __tablename__ = "matter_events"
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    matter_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid(as_uuid=True), ForeignKey("matters.id", ondelete="CASCADE"), nullable=False
+    matter_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("matters.id", ondelete="CASCADE"), nullable=True
+    )
+    owner_user_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=True
     )
     title: Mapped[str] = mapped_column(Text, nullable=False)
     event_type: Mapped[str] = mapped_column(Text, nullable=False, default="hearing")
     event_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    end_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     court_or_location: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    meeting_link: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    description: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    reminder_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
     reminder_sent: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     auto_drafted_email: Mapped[str] = mapped_column(Text, nullable=False, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
-    matter: Mapped[Matter] = relationship(back_populates="events")
+    matter: Mapped[Matter | None] = relationship(back_populates="events")
 
 
 class MatterTask(Base):
@@ -321,6 +360,120 @@ class MatterTimeline(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     matter: Mapped[Matter] = relationship(back_populates="timeline")
+
+
+class Contact(Base):
+    """Professional legal contact (Client, Opposing Counsel, Advocate, Court Official)."""
+
+    __tablename__ = "contacts"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    full_name: Mapped[str] = mapped_column(Text, nullable=False)
+    email: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    phone: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    address: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    organization: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    contact_type: Mapped[str] = mapped_column(Text, nullable=False, default="Client")
+    associated_matter_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
+    notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, onupdate=_utcnow
+    )
+
+    owner: Mapped[User] = relationship(back_populates="contacts")
+
+
+class ChatConversation(Base):
+    """Persisted AI Legal Assistant conversation thread owned by a lawyer."""
+
+    __tablename__ = "chat_conversations"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    title: Mapped[str] = mapped_column(Text, nullable=False, default="New Legal Consultation")
+    doc_type_filter: Mapped[str | None] = mapped_column(Text)
+    language: Mapped[str] = mapped_column(Text, nullable=False, default="auto")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, onupdate=_utcnow
+    )
+
+    owner: Mapped[User] = relationship(back_populates="conversations")
+    messages: Mapped[list[ChatMessage]] = relationship(
+        back_populates="conversation", cascade="all, delete-orphan"
+    )
+
+
+class ChatMessage(Base):
+    """Single message within a persisted AI Legal Assistant conversation."""
+
+    __tablename__ = "chat_messages"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    conversation_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("chat_conversations.id", ondelete="CASCADE"), nullable=False
+    )
+    role: Mapped[str] = mapped_column(Text, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    conversation: Mapped[ChatConversation] = relationship(back_populates="messages")
+
+
+class ComplianceReport(Base):
+    """Saved AI-powered compliance assessment report owned by a lawyer."""
+
+    __tablename__ = "compliance_reports"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    matter_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("matters.id", ondelete="SET NULL"), nullable=True
+    )
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(Text, nullable=False, default="General Corporate")
+    frameworks_json: Mapped[list[str]] = mapped_column(JSON, default=list)
+    business_context: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    document_filename: Mapped[str | None] = mapped_column(Text)
+    document_excerpt: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    overall_status: Mapped[str] = mapped_column(Text, nullable=False, default="Requires Further Review")
+    summary: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    findings_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    owner: Mapped[User] = relationship(back_populates="compliance_reports")
+
+
+class AnalyzedDocument(Base):
+    """Saved document analysis with structured layout blocks and 5-color highlight spans."""
+
+    __tablename__ = "analyzed_documents"
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    matter_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("matters.id", ondelete="SET NULL"), nullable=True
+    )
+    filename: Mapped[str] = mapped_column(Text, nullable=False)
+    file_format: Mapped[str] = mapped_column(Text, nullable=False, default="txt")
+    original_text: Mapped[str] = mapped_column(Text, nullable=False)
+    structured_blocks_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    highlights_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    analysis_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+    owner: Mapped[User] = relationship(back_populates="analyzed_documents")
 
 
 class SupportTicket(Base):

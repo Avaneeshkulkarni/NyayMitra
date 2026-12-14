@@ -12,7 +12,10 @@ from api.auth import ensure_default_admin
 from api.middleware import PIISafeLoggingMiddleware
 from api.routes.admin import router as admin_router
 from api.routes.auth import router as auth_router
+from api.routes.calendar import router as calendar_router
 from api.routes.chat import router as chat_router
+from api.routes.compliance import router as compliance_router
+from api.routes.contacts import router as contacts_router
 from api.routes.documents import router as documents_router
 from api.routes.health import router as health_router
 from api.routes.matters import router as matters_router
@@ -61,7 +64,10 @@ def create_app(*, rate_limit_per_minute: int | None = None) -> FastAPI:
     app.include_router(auth_router)
     app.include_router(admin_router)
     app.include_router(matters_router)
+    app.include_router(calendar_router)
+    app.include_router(contacts_router)
     app.include_router(chat_router)
+    app.include_router(compliance_router)
     app.include_router(documents_router)
     app.include_router(schemes_router)
 

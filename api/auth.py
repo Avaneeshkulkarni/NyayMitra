@@ -127,6 +127,16 @@ def get_current_user(request: Request) -> User:
         return user
 
 
+def get_optional_current_user(request: Request) -> User | None:
+    """Return authenticated User when a Bearer token is supplied, or None for anonymous callers."""
+    auth_header = request.headers.get("authorization", "")
+    if not auth_header:
+        return None
+    if not auth_header.lower().startswith("bearer "):
+        raise HTTPException(status_code=401, detail="Invalid authorization header format")
+    return get_current_user(request)
+
+
 def require_verified_practitioner(user: User = Depends(get_current_user)) -> User:
     """RBAC guard requiring an approved lawyer or admin account."""
     if user.role != "admin" and user.verification_status != "approved":

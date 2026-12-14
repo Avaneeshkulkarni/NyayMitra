@@ -17,7 +17,7 @@ export function ChatPanel() {
     setLoading(true);
     setError(null);
     try {
-      const resp = await postChat({
+      const resp = await postChat(null, {
         query: query.trim(),
         doc_type: docType || null,
         language,
