@@ -1,3 +1,4 @@
+
 """Intelligent Legal Document Analyzer with structure preservation, 5-color highlighting, and exports."""
 
 from __future__ import annotations
@@ -10,12 +11,7 @@ from html import escape
 from typing import Any
 
 from config.settings import get_settings
-from rag.analysis.clauses import (
-    analyze_contract_text,
-    classify_clause,
-    score_clause_risk,
-    split_clauses,
-)
+from rag.analysis.clauses import analyze_contract_text, classify_clause, score_clause_risk, split_clauses
 from rag.analysis.comparator import detect_document_contradictions
 from rag.analysis.ner import extract_legal_entities
 from rag.llm.providers import get_llm_client
@@ -632,7 +628,7 @@ def export_highlighted_docx(
     # Color legend
     legend_p = doc.add_paragraph()
     legend_p.add_run("Highlight Legend: ").bold = True
-    for _color_key, info in HIGHLIGHT_LEGEND.items():
+    for color_key, info in HIGHLIGHT_LEGEND.items():
         r = legend_p.add_run(f" {info['label']} ")
         shd = OxmlElement("w:shd")
         shd.set(qn("w:val"), "clear")
@@ -754,7 +750,7 @@ def export_highlighted_pdf(
         if y > bottom_y:
             page, y = _new_page()
 
-    return doc.tobytes()
+    return bytes(doc.tobytes())
 
 
 def export_analysis_report_markdown(filename: str, analysis: dict[str, Any]) -> bytes:
@@ -824,4 +820,4 @@ def export_analysis_report_pdf(filename: str, analysis: dict[str, Any]) -> bytes
                 color=(0.06, 0.09, 0.16),
             )
             y += 16 if is_hdr else 13
-    return doc.tobytes()
+    return bytes(doc.tobytes())

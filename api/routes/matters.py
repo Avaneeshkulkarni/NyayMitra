@@ -318,8 +318,8 @@ def get_dashboard(user: User = Depends(require_verified_practitioner)) -> dict[s
             ref = now - timedelta(days=offset * 30)
             label = ref.strftime("%b %Y")
             ym = ref.strftime("%Y-%m")
-            c_count = sum(1 for m in matters if m.created_at and m.created_at.strftime("%Y-%m") == ym)
-            e_count = sum(1 for e in events if e.event_date and e.event_date.strftime("%Y-%m") == ym)
+            c_count = len([m for m in matters if m.created_at and m.created_at.strftime("%Y-%m") == ym])
+            e_count = len([e for e in events if e.event_date and e.event_date.strftime("%Y-%m") == ym])
             month_buckets.append({"month": label, "cases": c_count, "events": e_count})
 
         merged_recent_docs = [

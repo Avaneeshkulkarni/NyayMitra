@@ -117,11 +117,12 @@ def list_events(
                 )
             )
         rows = list(session.execute(stmt).all())
+        pairs: list[tuple[MatterEvent, Matter | None]] = [(e, m) for e, m in rows]
         if event_type and event_type != "all":
-            rows = [(e, m) for e, m in rows if e.event_type == event_type]
+            pairs = [(e, m) for e, m in pairs if e.event_type == event_type]
         if matter_id:
-            rows = [(e, m) for e, m in rows if e.matter_id and str(e.matter_id) == matter_id]
-        return {"events": [_event_dict(e, m.title if m else "General Schedule") for e, m in rows]}
+            pairs = [(e, m) for e, m in pairs if e.matter_id and str(e.matter_id) == matter_id]
+        return {"events": [_event_dict(e, m.title if m else "General Schedule") for e, m in pairs]}
 
 
 @router.post("/events")
