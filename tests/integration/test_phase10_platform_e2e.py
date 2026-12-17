@@ -241,6 +241,16 @@ def test_ai_assistant_5_tier_and_history(platform_client: TestClient) -> None:
     hist = platform_client.get(f"/chat/conversations/{conv_id}", headers=hdrs).json()
     assert len(hist["messages"]) == 8
 
+    # 5. Streaming endpoint works cleanly via SSE
+    stream_res = platform_client.post(
+        "/chat/stream",
+        headers=hdrs,
+        json={"query": "What is the punishment for murder under BNS 2023 Section 103?", "conversation_id": conv_id},
+    )
+    assert stream_res.status_code == 200
+    assert "event: meta" in stream_res.text
+    assert "event: done" in stream_res.text
+
 
 def test_compliance_checker_and_document_analyzer_highlighting_exports(platform_client: TestClient) -> None:
     hdrs = _signup_and_headers(platform_client, "doc.lawyer@chambers.in", "Adv. Docs")

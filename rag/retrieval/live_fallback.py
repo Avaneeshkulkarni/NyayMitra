@@ -16,6 +16,11 @@ from rag.llm.base import estimate_cost_usd
 from rag.retrieval.types import RetrievedChunk
 from rag.verification.safety import sanitize_untrusted_text
 
+_LIVE_HTTP_CLIENT = httpx.Client(
+    timeout=12.0,
+    limits=httpx.Limits(max_keepalive_connections=6, max_connections=12),
+)
+
 ALLOWED_DOMAIN_SUFFIXES: tuple[str, ...] = (
     ".gov.in",
     ".nic.in",
@@ -138,16 +143,15 @@ class GeminiLiveOfficialFallback:
             "system_instruction": {"parts": [{"text": _GROUNDING_SYSTEM_PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
             "tools": [{"google_search": {}}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 1536},
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 1024,
+                "thinkingConfig": {"thinkingBudget": 0},
+            },
         }
 
         t0 = time.perf_counter()
         client = self._http
-        models_to_try = list(
-            dict.fromkeys(
-                [self.model, "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"]
-            )
-        )
         resp: httpx.Response | None = None
         used_model = self.model
         if client is not None:
@@ -155,26 +159,31 @@ class GeminiLiveOfficialFallback:
                 url,
                 headers={"x-goog-api-key": self.api_key},
                 json=payload,
-                timeout=45.0,
+                timeout=15.0,
             )
             resp.raise_for_status()
         else:
-            for candidate_model in models_to_try:
-                cand_url = (
-                    f"https://generativelanguage.googleapis.com/v1beta/models/"
-                    f"{candidate_model}:generateContent"
-                )
-                resp = httpx.post(
+            cand_url = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{self.model}:generateContent"
+            )
+            try:
+                resp = _LIVE_HTTP_CLIENT.post(
                     cand_url,
                     headers={"x-goog-api-key": self.api_key},
                     json=payload,
-                    timeout=45.0,
+                    timeout=12.0,
                 )
-                if resp.status_code == 200:
-                    used_model = candidate_model
-                    break
-                if resp.status_code not in {404, 429, 503}:
-                    resp.raise_for_status()
+                if resp.status_code == 400:
+                    payload["generationConfig"].pop("thinkingConfig", None)
+                    resp = _LIVE_HTTP_CLIENT.post(
+                        cand_url,
+                        headers={"x-goog-api-key": self.api_key},
+                        json=payload,
+                        timeout=12.0,
+                    )
+            except Exception:
+                resp = None
             if resp is None or resp.status_code != 200:
                 return LiveFallbackResult(
                     used_fallback=False,

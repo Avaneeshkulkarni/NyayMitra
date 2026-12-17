@@ -18,7 +18,7 @@ import {
   getChatConversationDetail,
   getChatSuggestions,
   listChatConversations,
-  postChat,
+  streamChat,
   type CitationItem,
 } from "../lib/api";
 
@@ -35,6 +35,198 @@ interface ChatMsg {
     official_urls?: { title: string; url: string }[];
     latency_ms?: number;
   };
+}
+
+function stripTrailingFooter(raw: string): { body: string; disclaimerNote: string | null } {
+  const idx = raw.lastIndexOf("\n---\n");
+  if (idx === -1) return { body: raw, disclaimerNote: null };
+  const tail = raw.slice(idx + 5).trim();
+  const body = raw.slice(0, idx).trim();
+  return { body, disclaimerNote: tail || null };
+}
+
+function renderInlineFormatted(text: string, keyPrefix: string): React.ReactNode[] {
+  // Parse **bold**, *italic*, `code`, and [Citation] cleanly with zero raw asterisks
+  const tokenRe = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`]+`|\[[^\[\]\n]{3,110}\])/g;
+  const nodes: React.ReactNode[] = [];
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRe.exec(text)) !== null) {
+    if (match.index > lastIdx) {
+      nodes.push(text.slice(lastIdx, match.index));
+    }
+    const tok = match[0];
+    const k = `${keyPrefix}-${match.index}`;
+    if (tok.startsWith("**") && tok.endsWith("**")) {
+      nodes.push(
+        <strong key={k} style={{ fontWeight: 650, color: "var(--text)" }}>
+          {tok.slice(2, -2)}
+        </strong>
+      );
+    } else if (tok.startsWith("*") && tok.endsWith("*")) {
+      nodes.push(<em key={k}>{tok.slice(1, -1)}</em>);
+    } else if (tok.startsWith("`") && tok.endsWith("`")) {
+      nodes.push(
+        <code
+          key={k}
+          style={{
+            padding: "1px 5px",
+            borderRadius: 4,
+            background: "var(--surface)",
+            border: "1px solid var(--border)",
+            fontSize: "0.84em",
+          }}
+        >
+          {tok.slice(1, -1)}
+        </code>
+      );
+    } else if (tok.startsWith("[") && tok.endsWith("]")) {
+      nodes.push(
+        <span
+          key={k}
+          style={{
+            display: "inline-block",
+            padding: "0px 6px",
+            margin: "0 2px",
+            borderRadius: 5,
+            background: "var(--accent-soft)",
+            color: "var(--accent)",
+            border: "1px solid var(--info-border)",
+            fontSize: "0.82em",
+            fontWeight: 600,
+          }}
+        >
+          {tok.slice(1, -1)}
+        </span>
+      );
+    }
+    lastIdx = match.index + tok.length;
+  }
+  if (lastIdx < text.length) {
+    nodes.push(text.slice(lastIdx));
+  }
+  return nodes;
+}
+
+function FormattedLegalText({ raw }: { raw: string }) {
+  const { body, disclaimerNote } = stripTrailingFooter(raw);
+  const lines = body.replace(/\r\n/g, "\n").split("\n");
+  const blocks: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) {
+      i++;
+      continue;
+    }
+
+    if (line === "---" || line === "***") {
+      blocks.push(<hr key={`hr-${i}`} style={{ border: "none", borderTop: "1px solid var(--border)", margin: "0.4rem 0" }} />);
+      i++;
+      continue;
+    }
+
+    const headingMatch = /^(#{1,4})\s+(.+)$/.exec(line);
+    if (headingMatch) {
+      blocks.push(
+        <h4 key={`h-${i}`} style={{ margin: "0.45rem 0 0.15rem", fontSize: "0.95rem", fontWeight: 700, color: "var(--text)" }}>
+          {renderInlineFormatted(headingMatch[2], `h-${i}`)}
+        </h4>
+      );
+      i++;
+      continue;
+    }
+
+    // Bullet list (* item or - item)
+    if (/^[-*•]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*•]\s+/, ""));
+        i++;
+      }
+      blocks.push(
+        <ul key={`ul-${i}`} style={{ margin: "0.2rem 0", paddingLeft: "1.25rem", display: "grid", gap: "0.35rem" }}>
+          {items.map((it, idx) => (
+            <li key={idx} style={{ lineHeight: 1.6 }}>
+              {renderInlineFormatted(it, `uli-${i}-${idx}`)}
+            </li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    // Numbered list (1. item)
+    if (/^\d+[.)]\s+/.test(line)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ""));
+        i++;
+      }
+      blocks.push(
+        <ol key={`ol-${i}`} style={{ margin: "0.2rem 0", paddingLeft: "1.3rem", display: "grid", gap: "0.35rem" }}>
+          {items.map((it, idx) => (
+            <li key={idx} style={{ lineHeight: 1.6 }}>
+              {renderInlineFormatted(it, `oli-${i}-${idx}`)}
+            </li>
+          ))}
+        </ol>
+      );
+      continue;
+    }
+
+    // Blockquote (> quote)
+    if (line.startsWith(">")) {
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          style={{
+            margin: "0.25rem 0",
+            padding: "0.45rem 0.75rem",
+            borderLeft: "3px solid var(--accent)",
+            background: "var(--surface)",
+            borderRadius: "0 6px 6px 0",
+            color: "var(--text-secondary)",
+            fontSize: "0.86rem",
+          }}
+        >
+          {renderInlineFormatted(line.replace(/^>\s*/, ""), `bq-${i}`)}
+        </blockquote>
+      );
+      i++;
+      continue;
+    }
+
+    // Normal paragraph
+    blocks.push(
+      <p key={`p-${i}`} style={{ margin: 0, lineHeight: 1.65 }}>
+        {renderInlineFormatted(line, `p-${i}`)}
+      </p>
+    );
+    i++;
+  }
+
+  return (
+    <div style={{ display: "grid", gap: "0.55rem", fontSize: "0.9rem", color: "var(--text)" }}>
+      {blocks}
+      {disclaimerNote && (
+        <div
+          style={{
+            marginTop: "0.25rem",
+            paddingTop: "0.45rem",
+            borderTop: "1px solid var(--border)",
+            fontSize: "0.75rem",
+            color: "var(--text-muted)",
+            lineHeight: 1.45,
+          }}
+        >
+          {disclaimerNote}
+        </div>
+      )}
+    </div>
+  );
 }
 
 interface Props {
@@ -59,7 +251,7 @@ export function AssistantView({ token, onToast }: Props) {
       const res = await listChatConversations(token);
       setConversations(res.conversations);
     } catch {
-      // ignore initial load errors
+      // ignore
     }
   }
 
@@ -126,56 +318,94 @@ export function AssistantView({ token, onToast }: Props) {
     if (!q || loading) return;
     if (!textOverride) setQuery("");
 
-    const tempUserMsg: ChatMsg = {
-      id: `u-${Date.now()}`,
-      role: "user",
-      content: q,
-    };
+    const tempUserId = `u-${Date.now()}`;
+    const tempAssistantId = `a-${Date.now() + 1}`;
+    const tempUserMsg: ChatMsg = { id: tempUserId, role: "user", content: q };
     const nextHistory = [...messages, tempUserMsg].map((m) => ({ role: m.role, content: m.content }));
-    setMessages((prev) => [...prev, tempUserMsg]);
+
+    setMessages((prev) => [
+      ...prev,
+      tempUserMsg,
+      { id: tempAssistantId, role: "assistant", content: "", metadata: {} },
+    ]);
     setLoading(true);
 
     try {
-      const resp = await postChat(token, {
-        query: q,
-        conversation_id: activeConvId,
-        doc_type: docType || null,
-        language,
-        history: nextHistory.slice(0, -1),
-      });
-      if (!activeConvId && resp.conversation_id) {
-        setActiveConvId(resp.conversation_id);
-        await refreshConversations();
-      }
-      setMessages((prev) => [
-        ...prev,
+      let convWasCreated = false;
+      await streamChat(
+        token,
         {
-          id: `a-${Date.now()}`,
-          role: "assistant",
-          content: resp.answer,
-          metadata: {
-            verification_mode: resp.verification_mode,
-            retrieval_source: resp.retrieval_source,
-            detected_language: resp.detected_language,
-            intent: resp.intent,
-            citations: resp.citations,
-            official_urls: resp.official_urls,
-            latency_ms: resp.latency_ms,
-          },
+          query: q,
+          conversation_id: activeConvId,
+          doc_type: docType || null,
+          language,
+          history: nextHistory.slice(0, -1),
         },
-      ]);
+        {
+          onMeta: (meta) => {
+            const newCid = meta.conversation_id ? String(meta.conversation_id) : null;
+            if (!activeConvId && newCid) {
+              setActiveConvId(newCid);
+              convWasCreated = true;
+            }
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === tempAssistantId
+                  ? {
+                      ...m,
+                      metadata: {
+                        verification_mode: String(meta.verification_mode || "verified_sources"),
+                        retrieval_source: String(meta.retrieval_source || "local_index"),
+                        detected_language: String(meta.detected_language || "en"),
+                        intent: String(meta.intent || "general"),
+                        citations: (meta.citations as CitationItem[]) || [],
+                        official_urls: (meta.official_urls as { title: string; url: string }[]) || [],
+                      },
+                    }
+                  : m
+              )
+            );
+          },
+          onDelta: (deltaText) => {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === tempAssistantId ? { ...m, content: m.content + deltaText } : m
+              )
+            );
+          },
+          onDone: (done) => {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === tempAssistantId
+                  ? {
+                      ...m,
+                      content: done.answer || m.content,
+                      metadata: {
+                        ...m.metadata,
+                        latency_ms: done.latency_ms,
+                      },
+                    }
+                  : m
+              )
+            );
+          },
+        }
+      );
+      if (convWasCreated) await refreshConversations();
     } catch (err) {
       const errMsg = err instanceof Error ? err.message : "Failed to reach AI Legal Assistant";
       onToast("error", errMsg);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `err-${Date.now()}`,
-          role: "assistant",
-          content: `Unable to process your request right now (${errMsg}). Please retry in a moment.`,
-          metadata: { verification_mode: "out_of_scope" },
-        },
-      ]);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === tempAssistantId
+            ? {
+                ...m,
+                content: `Unable to process your request right now (${errMsg}). Please retry in a moment.`,
+                metadata: { verification_mode: "out_of_scope" },
+              }
+            : m
+        )
+      );
     } finally {
       setLoading(false);
     }
@@ -310,7 +540,7 @@ export function AssistantView({ token, onToast }: Props) {
                   style={{
                     justifySelf: isUser ? "end" : "stretch",
                     maxWidth: isUser ? "80%" : "100%",
-                    padding: "0.9rem 1rem",
+                    padding: "0.95rem 1.1rem",
                     borderRadius: 12,
                     background: isUser ? "var(--accent)" : "var(--surface-alt)",
                     color: isUser ? "var(--accent-text)" : "var(--text)",
@@ -319,7 +549,7 @@ export function AssistantView({ token, onToast }: Props) {
                     gap: "0.65rem",
                   }}
                 >
-                  {!isUser && (
+                  {!isUser && m.metadata?.verification_mode && (
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.4rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", flexWrap: "wrap" }}>
                         {mode === "verified_sources" ? (
@@ -341,24 +571,36 @@ export function AssistantView({ token, onToast }: Props) {
                         )}
                         {m.metadata?.latency_ms ? (
                           <span style={{ fontSize: "0.74rem", color: "var(--text-muted)" }}>
-                            {m.metadata.latency_ms} ms
+                            {(m.metadata.latency_ms / 1000).toFixed(2)}s
                           </span>
                         ) : null}
                       </div>
 
-                      <button
-                        type="button"
-                        className="nm-btn nm-btn-secondary"
-                        style={{ padding: "0.24rem 0.55rem", fontSize: "0.74rem" }}
-                        onClick={() => void copyAnswer(m.id, m.content)}
-                      >
-                        {copiedId === m.id ? <Check size={13} /> : <Copy size={13} />}
-                        {copiedId === m.id ? "Copied" : "Copy"}
-                      </button>
+                      {m.content && (
+                        <button
+                          type="button"
+                          className="nm-btn nm-btn-secondary"
+                          style={{ padding: "0.24rem 0.55rem", fontSize: "0.74rem" }}
+                          onClick={() => void copyAnswer(m.id, m.content)}
+                        >
+                          {copiedId === m.id ? <Check size={13} /> : <Copy size={13} />}
+                          {copiedId === m.id ? "Copied" : "Copy"}
+                        </button>
+                      )}
                     </div>
                   )}
 
-                  <div style={{ whiteSpace: "pre-wrap", fontSize: "0.89rem", lineHeight: 1.6 }}>{m.content}</div>
+                  {isUser ? (
+                    <div style={{ whiteSpace: "pre-wrap", fontSize: "0.9rem", lineHeight: 1.55 }}>{m.content}</div>
+                  ) : m.content ? (
+                    <FormattedLegalText raw={m.content} />
+                  ) : (
+                    <div style={{ display: "grid", gap: "0.45rem" }}>
+                      <div className="nm-skeleton" style={{ height: 14, width: "40%" }} />
+                      <div className="nm-skeleton" style={{ height: 14, width: "88%" }} />
+                      <div className="nm-skeleton" style={{ height: 14, width: "65%" }} />
+                    </div>
+                  )}
 
                   {!isUser && officialUrls.length > 0 && (
                     <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
@@ -405,13 +647,6 @@ export function AssistantView({ token, onToast }: Props) {
                 </div>
               );
             })
-          )}
-          {loading && (
-            <div className="nm-card" style={{ padding: "0.9rem", display: "grid", gap: "0.45rem" }}>
-              <div className="nm-skeleton" style={{ height: 14, width: "35%" }} />
-              <div className="nm-skeleton" style={{ height: 14, width: "90%" }} />
-              <div className="nm-skeleton" style={{ height: 14, width: "70%" }} />
-            </div>
           )}
           <div ref={bottomRef} />
         </div>

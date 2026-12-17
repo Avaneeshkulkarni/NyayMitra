@@ -2,20 +2,36 @@
 
 from __future__ import annotations
 
+import json
+import time
 import uuid
+from collections.abc import Iterator
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from api.auth import get_optional_current_user, require_verified_practitioner
 from db.models import ChatConversation, ChatMessage, User
 from mcp_server.context import open_db_session
+from rag.llm.prompts import (
+    GENERAL_LEGAL_SYSTEM_PROMPT,
+    GROUNDED_SYSTEM_PROMPT,
+    build_general_legal_prompt,
+    build_rag_user_prompt,
+)
+from rag.pipeline import (
+    GENERAL_KNOWLEDGE_DISCLAIMER,
+    _is_ambiguous_query,
+    _strip_unverified_citations,
+)
 from rag.query.rewriter import rewrite_legal_query
 from rag.query.router import route_intent
 from rag.retrieval.types import RetrievalFilters
-from rag.verification.safety import MANDATORY_DISCLAIMER
+from rag.verification.citation_verifier import extract_citations
+from rag.verification.safety import MANDATORY_DISCLAIMER, format_grounded_answer
 
 router = APIRouter(tags=["chat"])
 
@@ -306,3 +322,244 @@ def chat_endpoint(
             latency_ms=round(resp.latency_ms, 2),
             disclaimer=MANDATORY_DISCLAIMER,
         )
+
+
+def _sse_event(event: str, data: dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(data)}\n\n"
+
+
+@router.post("/chat/stream")
+def chat_stream_endpoint(
+    req: ChatRequest,
+    user: User | None = Depends(get_optional_current_user),
+) -> StreamingResponse:
+    """Stream grounded legal Q&A response over Server-Sent Events for low perceived latency."""
+    from mcp_server.context import get_pipeline
+
+    rewritten, detected_lang = rewrite_legal_query(req.query)
+    target_lang = detected_lang if req.language == "auto" else req.language
+    routed = route_intent(rewritten)
+    filters = RetrievalFilters(
+        doc_type=req.doc_type or routed.suggested_filters.doc_type,
+        act=req.act,
+        state=req.state,
+    )
+    pipeline = get_pipeline()
+
+    def _event_stream() -> Iterator[str]:
+        t0 = time.perf_counter()
+        with open_db_session() as session:
+            conv: ChatConversation | None = None
+            history_msgs: list[dict[str, str]] = list(req.history)
+
+            if user is not None:
+                if req.conversation_id:
+                    try:
+                        cid = uuid.UUID(req.conversation_id)
+                        conv = session.get(ChatConversation, cid)
+                        if conv is not None and (user.role == "admin" or conv.owner_user_id == user.id):
+                            prior = list(
+                                session.execute(
+                                    select(ChatMessage)
+                                    .where(ChatMessage.conversation_id == conv.id)
+                                    .order_by(ChatMessage.created_at.asc())
+                                )
+                                .scalars()
+                                .all()
+                            )
+                            if prior:
+                                history_msgs = [{"role": pm.role, "content": pm.content} for pm in prior]
+                        else:
+                            conv = None
+                    except ValueError:
+                        conv = None
+                if conv is None:
+                    conv = ChatConversation(
+                        owner_user_id=user.id,
+                        title=req.query.strip()[:64] or "New Legal Consultation",
+                        doc_type_filter=req.doc_type,
+                        language=req.language,
+                    )
+                    session.add(conv)
+                    session.flush()
+
+            conv_id_str = str(conv.id) if conv is not None else None
+
+            if _is_ambiguous_query(req.query):
+                resp = pipeline.answer(
+                    session,
+                    req.query,
+                    filters=filters,
+                    output_language=req.language,
+                    allow_general_fallback=True,
+                    history=history_msgs,
+                )
+                yield _sse_event(
+                    "meta",
+                    {
+                        "conversation_id": conv_id_str,
+                        "detected_language": detected_lang,
+                        "intent": routed.intent,
+                        "retrieval_source": resp.retrieval_source,
+                        "verification_mode": resp.verification_mode,
+                        "citations": [],
+                        "official_urls": [],
+                    },
+                )
+                yield _sse_event("delta", {"text": resp.answer})
+                if conv is not None:
+                    session.add(ChatMessage(conversation_id=conv.id, role="user", content=req.query.strip(), metadata_json={"language": detected_lang}))
+                    session.add(ChatMessage(conversation_id=conv.id, role="assistant", content=resp.answer, metadata_json={"verification_mode": resp.verification_mode, "retrieval_source": resp.retrieval_source, "latency_ms": round(resp.latency_ms, 2)}))
+                    session.flush()
+                yield _sse_event("done", {"answer": resp.answer, "latency_ms": round(resp.latency_ms, 2)})
+                return
+
+            retrieval_query = rewritten
+            if history_msgs and len(req.query.split()) <= 8:
+                prev_users = [m.get("content", "") for m in history_msgs if m.get("role") == "user"]
+                if prev_users:
+                    retrieval_query = f"{prev_users[-1][:180]} {rewritten}"
+
+            chunks, low_confidence = pipeline.retrieve(session, retrieval_query, filters=filters, top_k=5)
+            if (low_confidence or not chunks) and filters.doc_type is not None:
+                broad_filters = RetrievalFilters(doc_type=None, act=filters.act, state=filters.state, language=filters.language)
+                broad_chunks, broad_low = pipeline.retrieve(session, retrieval_query, filters=broad_filters, top_k=5)
+                if broad_chunks and not broad_low:
+                    chunks, low_confidence = broad_chunks, broad_low
+
+            # If local index matched confidently and LLM supports streaming, stream tokens live
+            stream_fn = getattr(pipeline.llm, "stream_generate", None)
+            if chunks and not low_confidence and callable(stream_fn):
+                citations_payload = [
+                    {
+                        "citation": c.citation_label,
+                        "doc_type": c.doc_type,
+                        "heading": c.heading,
+                        "score": round(c.rerank_score, 4),
+                        "source": c.source_name,
+                        "last_updated": c.last_fetched,
+                        "excerpt": c.content[:320],
+                        "url": c.metadata.get("url") or c.metadata.get("source_url") or "",
+                    }
+                    for c in chunks
+                ]
+                yield _sse_event(
+                    "meta",
+                    {
+                        "conversation_id": conv_id_str,
+                        "detected_language": detected_lang,
+                        "intent": routed.intent,
+                        "retrieval_source": "local_index",
+                        "verification_mode": "verified_sources",
+                        "citations": citations_payload,
+                        "official_urls": [],
+                    },
+                )
+                user_prompt = build_rag_user_prompt(req.query, chunks, output_language=target_lang, history=history_msgs)
+                accumulated: list[str] = []
+                for delta in stream_fn(GROUNDED_SYSTEM_PROMPT, user_prompt):
+                    accumulated.append(delta)
+                    yield _sse_event("delta", {"text": delta})
+                raw_body = "".join(accumulated).strip()
+                final_answer = format_grounded_answer(raw_body, chunks)
+                elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
+                if conv is not None:
+                    session.add(ChatMessage(conversation_id=conv.id, role="user", content=req.query.strip(), metadata_json={"language": detected_lang}))
+                    session.add(
+                        ChatMessage(
+                            conversation_id=conv.id,
+                            role="assistant",
+                            content=final_answer,
+                            metadata_json={
+                                "detected_language": detected_lang,
+                                "intent": routed.intent,
+                                "retrieval_source": "local_index",
+                                "verification_mode": "verified_sources",
+                                "official_urls": [],
+                                "citation_verified": True,
+                                "citations": citations_payload,
+                                "latency_ms": elapsed,
+                            },
+                        )
+                    )
+                    session.flush()
+                yield _sse_event("done", {"answer": final_answer, "latency_ms": elapsed})
+                return
+
+            # Fallback path (live official or general knowledge) -> stream or yield fast result
+            if callable(stream_fn) and (not pipeline.default_live_fallback or pipeline.live_fallback is None):
+                yield _sse_event(
+                    "meta",
+                    {
+                        "conversation_id": conv_id_str,
+                        "detected_language": detected_lang,
+                        "intent": routed.intent,
+                        "retrieval_source": "general_knowledge",
+                        "verification_mode": "general_knowledge",
+                        "citations": [],
+                        "official_urls": [],
+                    },
+                )
+                gen_prompt = build_general_legal_prompt(req.query, output_language=target_lang, history=history_msgs)
+                accumulated = []
+                for delta in stream_fn(GENERAL_LEGAL_SYSTEM_PROMPT, gen_prompt):
+                    accumulated.append(delta)
+                    yield _sse_event("delta", {"text": delta})
+                body = "".join(accumulated).strip()
+                if extract_citations(body):
+                    body = _strip_unverified_citations(body)
+                final_answer = f"{body}\n\n---\n{GENERAL_KNOWLEDGE_DISCLAIMER}\n{MANDATORY_DISCLAIMER}"
+                elapsed = round((time.perf_counter() - t0) * 1000.0, 2)
+                if conv is not None:
+                    session.add(ChatMessage(conversation_id=conv.id, role="user", content=req.query.strip(), metadata_json={"language": detected_lang}))
+                    session.add(ChatMessage(conversation_id=conv.id, role="assistant", content=final_answer, metadata_json={"verification_mode": "general_knowledge", "retrieval_source": "general_knowledge", "latency_ms": elapsed}))
+                    session.flush()
+                yield _sse_event("done", {"answer": final_answer, "latency_ms": elapsed})
+                return
+
+            resp = pipeline.answer(
+                session,
+                req.query,
+                filters=filters,
+                output_language=req.language,
+                allow_general_fallback=True,
+                history=history_msgs,
+            )
+            citations_payload = [
+                {
+                    "citation": c.citation_label,
+                    "doc_type": c.doc_type,
+                    "heading": c.heading,
+                    "score": round(c.rerank_score, 4),
+                    "source": c.source_name,
+                    "last_updated": c.last_fetched,
+                    "excerpt": c.content[:320],
+                    "url": c.metadata.get("url") or c.metadata.get("source_url") or "",
+                }
+                for c in resp.retrieved_chunks
+            ]
+            yield _sse_event(
+                "meta",
+                {
+                    "conversation_id": conv_id_str,
+                    "detected_language": detected_lang,
+                    "intent": routed.intent,
+                    "retrieval_source": resp.retrieval_source,
+                    "verification_mode": resp.verification_mode,
+                    "citations": citations_payload,
+                    "official_urls": resp.official_urls,
+                },
+            )
+            yield _sse_event("delta", {"text": resp.answer})
+            elapsed = round(resp.latency_ms, 2)
+            if conv is not None:
+                session.add(ChatMessage(conversation_id=conv.id, role="user", content=req.query.strip(), metadata_json={"language": detected_lang}))
+                session.add(ChatMessage(conversation_id=conv.id, role="assistant", content=resp.answer, metadata_json={"detected_language": detected_lang, "intent": routed.intent, "retrieval_source": resp.retrieval_source, "verification_mode": resp.verification_mode, "official_urls": resp.official_urls, "citations": citations_payload, "latency_ms": elapsed}))
+                session.flush()
+            yield _sse_event("done", {"answer": resp.answer, "latency_ms": elapsed})
+
+    return StreamingResponse(
+        _event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

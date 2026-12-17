@@ -126,8 +126,8 @@ class CitationVerifier:
         quote_mismatches: list[str] = []
 
         for quote in quotes:
-            q_norm = _normalize_for_match(quote)
-            if any(q_norm in body for body in norm_retrieved_texts):
+            q_norm = _normalize_for_match(quote).strip(" ,.;:")
+            if q_norm and any(q_norm in body for body in norm_retrieved_texts):
                 verified_quotes.append(quote)
             else:
                 quote_mismatches.append(quote)

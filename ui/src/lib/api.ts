@@ -417,6 +417,76 @@ export async function postChat(
   });
 }
 
+export async function streamChat(
+  token: string | null,
+  payload: {
+    query: string;
+    conversation_id?: string | null;
+    doc_type?: "statute" | "judgment" | "scheme" | null;
+    language?: "auto" | "en" | "hi" | "mr";
+    history?: { role: string; content: string }[];
+  },
+  callbacks: {
+    onMeta?: (meta: Record<string, unknown>) => void;
+    onDelta?: (text: string) => void;
+    onDone?: (done: { answer: string; latency_ms: number }) => void;
+  }
+): Promise<void> {
+  const res = await fetch(`${API_BASE}/chat/stream`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...authHeaders(token) },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok || !res.body) {
+    const fallback = await postChat(token, payload);
+    callbacks.onMeta?.({
+      conversation_id: fallback.conversation_id,
+      detected_language: fallback.detected_language,
+      intent: fallback.intent,
+      retrieval_source: fallback.retrieval_source,
+      verification_mode: fallback.verification_mode,
+      citations: fallback.citations,
+      official_urls: fallback.official_urls,
+    });
+    callbacks.onDone?.({ answer: fallback.answer, latency_ms: fallback.latency_ms });
+    return;
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let currentEvent = "message";
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split(/\r?\n/);
+    buffer = lines.pop() ?? "";
+    for (const rawLine of lines) {
+      const line = rawLine.trimEnd();
+      if (!line) {
+        currentEvent = "message";
+        continue;
+      }
+      if (line.startsWith("event:")) {
+        currentEvent = line.slice(6).trim();
+      } else if (line.startsWith("data:")) {
+        const rawJson = line.slice(5).trim();
+        if (!rawJson) continue;
+        try {
+          const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+          if (currentEvent === "meta") callbacks.onMeta?.(parsed);
+          else if (currentEvent === "delta") callbacks.onDelta?.(String(parsed.text || ""));
+          else if (currentEvent === "done") callbacks.onDone?.({ answer: String(parsed.answer || ""), latency_ms: Number(parsed.latency_ms || 0) });
+        } catch {
+          // ignore malformed SSE fragment
+        }
+      }
+    }
+  }
+}
+
 // --- Compliance Checker ---
 export async function getComplianceCategories(): Promise<{ categories: string[] }> {
   return apiJson(`${API_BASE}/compliance/categories`);

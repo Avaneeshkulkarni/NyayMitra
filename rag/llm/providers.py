@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import re
 import time
+from collections.abc import Iterator
 from typing import Any
 
 import httpx
@@ -11,9 +13,14 @@ import httpx
 from config.settings import Settings, get_settings
 from rag.llm.base import BaseLLMClient, LLMResponse, estimate_cost_usd
 
+_SHARED_HTTP_CLIENT = httpx.Client(
+    timeout=35.0,
+    limits=httpx.Limits(max_keepalive_connections=10, max_connections=20),
+)
+
 
 class GeminiLLMClient:
-    """Google Gemini REST client (default provider)."""
+    """Google Gemini REST client (default provider) with connection pooling & low-latency thinking config."""
 
     provider = "gemini"
 
@@ -27,6 +34,27 @@ class GeminiLLMClient:
         self.api_key = api_key
         self.model = model
 
+    def _build_payload(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        temperature: float,
+        max_tokens: int,
+        include_thinking_budget: bool,
+    ) -> dict[str, Any]:
+        gen_cfg: dict[str, Any] = {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens,
+        }
+        if include_thinking_budget:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+        return {
+            "system_instruction": {"parts": [{"text": system_prompt}]},
+            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
+            "generationConfig": gen_cfg,
+        }
+
     def generate(
         self,
         system_prompt: str,
@@ -39,14 +67,6 @@ class GeminiLLMClient:
             raise ValueError("GEMINI_API_KEY is not configured")
 
         t0 = time.perf_counter()
-        payload: dict[str, Any] = {
-            "system_instruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {
-                "temperature": temperature,
-                "maxOutputTokens": max_tokens,
-            },
-        }
         models_to_try = list(dict.fromkeys([self.model, *self._FALLBACK_MODELS]))
         resp: httpx.Response | None = None
         used_model = self.model
@@ -55,12 +75,34 @@ class GeminiLLMClient:
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{candidate_model}:generateContent"
             )
-            resp = httpx.post(
+            use_thinking_cfg = "2.5" in candidate_model or "3" in candidate_model or "flash" in candidate_model
+            payload = self._build_payload(
+                system_prompt,
+                user_prompt,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                include_thinking_budget=use_thinking_cfg,
+            )
+            resp = _SHARED_HTTP_CLIENT.post(
                 url,
                 headers={"x-goog-api-key": self.api_key},
                 json=payload,
-                timeout=60.0,
+                timeout=35.0,
             )
+            if resp.status_code == 400 and use_thinking_cfg:
+                payload = self._build_payload(
+                    system_prompt,
+                    user_prompt,
+                    temperature=temperature,
+                    max_tokens=max_tokens,
+                    include_thinking_budget=False,
+                )
+                resp = _SHARED_HTTP_CLIENT.post(
+                    url,
+                    headers={"x-goog-api-key": self.api_key},
+                    json=payload,
+                    timeout=35.0,
+                )
             if resp.status_code == 200:
                 used_model = candidate_model
                 break
@@ -91,6 +133,74 @@ class GeminiLLMClient:
             estimated_cost_usd=estimate_cost_usd(self.provider, in_tok, out_tok),
             latency_ms=latency_ms,
         )
+
+    def stream_generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        *,
+        temperature: float = 0.1,
+        max_tokens: int = 2048,
+    ) -> Iterator[str]:
+        """Stream text chunks from Gemini SSE endpoint."""
+        if not self.api_key:
+            raise ValueError("GEMINI_API_KEY is not configured")
+
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{self.model}:streamGenerateContent?alt=sse"
+        )
+        payload = self._build_payload(
+            system_prompt,
+            user_prompt,
+            temperature=temperature,
+            max_tokens=max_tokens,
+            include_thinking_budget=True,
+        )
+        try:
+            with _SHARED_HTTP_CLIENT.stream(
+                "POST",
+                url,
+                headers={"x-goog-api-key": self.api_key},
+                json=payload,
+                timeout=35.0,
+            ) as resp:
+                if resp.status_code != 200:
+                    fallback = self.generate(
+                        system_prompt,
+                        user_prompt,
+                        temperature=temperature,
+                        max_tokens=max_tokens,
+                    )
+                    if fallback.text:
+                        yield fallback.text
+                    return
+                for line in resp.iter_lines():
+                    if not line.startswith("data:"):
+                        continue
+                    raw = line[5:].strip()
+                    if not raw or raw == "[DONE]":
+                        continue
+                    try:
+                        chunk_json = json.loads(raw)
+                        cands = chunk_json.get("candidates") or []
+                        if not cands:
+                            continue
+                        parts = cands[0].get("content", {}).get("parts", [])
+                        txt = "".join(p.get("text", "") for p in parts)
+                        if txt:
+                            yield txt
+                    except Exception:
+                        continue
+        except Exception:
+            fallback = self.generate(
+                system_prompt,
+                user_prompt,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            if fallback.text:
+                yield fallback.text
 
 
 class ClaudeLLMClient:
