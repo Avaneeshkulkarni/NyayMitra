@@ -239,7 +239,14 @@ export async function uploadAvatar(token: string, file: File): Promise<{ user: A
   });
 }
 
-export async function getFaqs(): Promise<{ faqs: { q: string; a: string }[] }> {
+export interface FaqItem {
+  q: string;
+  a: string;
+  category?: string;
+  section?: string;
+}
+
+export async function getFaqs(): Promise<{ faqs: FaqItem[] }> {
   return apiJson(`${API_BASE}/auth/faqs`);
 }
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HelpCircle, LifeBuoy, Moon, Sun } from "lucide-react";
-import { getFaqs, submitSupport, updateProfile, type AuthUser } from "../lib/api";
+import { getFaqs, submitSupport, updateProfile, type AuthUser, type FaqItem } from "../lib/api";
 
 interface Props {
   token: string;
@@ -19,7 +19,7 @@ export function SettingsView({ token, user, theme, onSetTheme, onUserUpdate, onT
     prefs.email_reminders !== undefined ? Boolean(prefs.email_reminders) : true
   );
   const [leadHours, setLeadHours] = useState<number>(Number(prefs.reminder_lead_hours ?? 24));
-  const [faqs, setFaqs] = useState<{ q: string; a: string }[]>([]);
+  const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
 

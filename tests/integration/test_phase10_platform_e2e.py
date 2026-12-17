@@ -331,3 +331,16 @@ def test_compliance_checker_and_document_analyzer_highlighting_exports(platform_
     rep_dl = platform_client.get(f"/documents/analyzed/{doc_id}/download?kind=report&format=pdf", headers=hdrs)
     assert rep_dl.status_code == 200
     assert rep_dl.content.startswith(b"%PDF-")
+
+    faqs_res = platform_client.get("/auth/faqs")
+    assert faqs_res.status_code == 200
+    faq_cats = {item.get("category") for item in faqs_res.json()["faqs"]}
+    assert {
+        "Getting Started & Auth",
+        "Dashboard & Cases",
+        "AI Legal Assistant",
+        "Compliance Checker",
+        "Document Analyzer",
+        "Schedule & Contacts",
+        "Privacy & Settings",
+    } <= faq_cats

@@ -5,6 +5,7 @@ import {
   Briefcase,
   CalendarDays,
   FileSearch,
+  HelpCircle,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -26,6 +27,7 @@ import { ComplianceView } from "../components/ComplianceView";
 import { ContactsView } from "../components/ContactsView";
 import { DashboardView, type NavSection } from "../components/DashboardView";
 import { DocumentAnalyzerView } from "../components/DocumentAnalyzerView";
+import { FaqView } from "../components/FaqView";
 import { ProfileView } from "../components/ProfileView";
 import { ScheduleView } from "../components/ScheduleView";
 import { SettingsView } from "../components/SettingsView";
@@ -41,6 +43,7 @@ const NAV_ITEMS: { key: NavSection; label: string; icon: React.ReactNode }[] = [
   { key: "contacts", label: "Contacts", icon: <Users size={17} /> },
   { key: "profile", label: "Profile", icon: <UserCircle size={17} /> },
   { key: "settings", label: "Settings", icon: <Settings size={17} /> },
+  { key: "faq", label: "FAQ & Feature Guide", icon: <HelpCircle size={17} /> },
 ];
 
 export default function HomePage() {
@@ -301,6 +304,7 @@ export default function HomePage() {
               onToast={addToast}
             />
           )}
+          {section === "faq" && <FaqView onNavigate={handleNavigate} />}
         </main>
 
         <footer style={{ padding: "0.85rem 1.35rem", borderTop: "1px solid var(--border)", fontSize: "0.76rem", color: "var(--text-muted)", textAlign: "center" }}>

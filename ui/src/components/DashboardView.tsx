@@ -26,7 +26,8 @@ export type NavSection =
   | "schedule"
   | "contacts"
   | "profile"
-  | "settings";
+  | "settings"
+  | "faq";
 
 interface Props {
   token: string;
